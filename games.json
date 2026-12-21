@@ -4,7 +4,7 @@
   "apps": [
     {
       "name": "Dice Deck",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "Play",
       "description": "Roll up to six dice, from D4 to D100, for your tabletop games.",
       "author": "aifadetri",
@@ -12,12 +12,12 @@
       "order": 4,
       "id": "dice",
       "file": "apps/dice/DiceDeck.fap.py",
-      "size": 1036,
-      "sha256": "c4ec029c3e5a60118299c1dc7abe8abc9b2845d96bbf486f27f5b974734e0904"
+      "size": 1214,
+      "sha256": "412e5ff6456f836a432bf7c46ae8e1dd913ecccdb4c27709989fff663d00ede7"
     },
     {
       "name": "Blackout",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "Play",
       "description": "Switch off all 16 lamps. Each press flips a cross of lights.",
       "author": "aifadetri",
@@ -25,8 +25,8 @@
       "order": 5,
       "id": "lights",
       "file": "apps/lights/Blackout.fap.py",
-      "size": 1489,
-      "sha256": "a2e99ad8b33953abbd7ed325478939950d8a852ea6f3570850fb6ff9b94a4fa6"
+      "size": 1675,
+      "sha256": "9dbdde16c385333b61526a5f73a86add5fa76f13851512c6ce9d035ee3818fba"
     }
   ]
 }

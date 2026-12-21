@@ -121,7 +121,7 @@ GLYPHS = {
 }
 
 
-def png(name, inverse=False):
+def png(name, inverse=False, menu=False):
     def chunk(tag, raw):
         return (
             struct.pack(">I", len(raw))
@@ -137,9 +137,19 @@ def png(name, inverse=False):
         )
         for row in GLYPHS[name]
     )
+    if menu:
+        raw = b"".join(
+            b"\0"
+            + b"".join(
+                b"\0\0\0\xff" if bit >= 0 and row & (1 << bit) else b"\0\0\0\0"
+                for bit in range(12, -2, -1)
+            )
+            for row in [0, *GLYPHS[name], 0]
+        )
+    n = 14 if menu else 12
     return (
         b"\x89PNG\r\n\x1a\n"
-        + chunk(b"IHDR", struct.pack(">2I5B", 12, 12, 8, 0, 0, 0, 0))
+        + chunk(b"IHDR", struct.pack(">2I5B", n, n, 8, 6 if menu else 0, 0, 0, 0))
         + chunk(b"IDAT", zlib.compress(raw))
         + chunk(b"IEND", b"")
     )

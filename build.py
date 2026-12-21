@@ -46,7 +46,7 @@ def build_catalog():
 
 def build():
     raw = build_catalog()
-    icon = base64.b64encode(png("shop", True)).decode()
+    icon = base64.b64encode(png("shop", menu=True)).decode()
 
     def source(name):
         return (root / "client" / name).read_text(encoding="utf-8")

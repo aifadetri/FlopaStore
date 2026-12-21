@@ -1,5 +1,6 @@
 # /// flipctl
 # name = "Dice Deck"
+# icon = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAMklEQVR4nGNgGGjwnwDGqYkYg3EKYjP9PxpNXY3IfFwGUFcjPgNooxEfwBuXJCcA+gAAROwv0TTQEJQAAAAASUVORK5CYII="
 # ///
 """Tabletop dice on the D-pad."""
 

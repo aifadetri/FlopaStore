@@ -1,5 +1,6 @@
 # /// flipctl
 # name = "Focus"
+# icon = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAN0lEQVR4nGNgoCL4jwOTbABVbMRpGD4bcMqhS2AznSjbKNaI7keCGolWQ7ZGQpoJGkxxyqENAABLAivV/BuqhQAAAABJRU5ErkJggg=="
 # ///
 """A desk timer with pause and resume."""
 
@@ -30,16 +31,15 @@ def rows():
     return [
         flipctl.heading("Focus   /   " + state),
         flipctl.rule(),
-        flipctl.gauge(
-            "Time", f"{t // 60:02}:{t % 60:02}", 100 - t * 100 // (minutes * 60)
-        ),
+        flipctl.pair("Remaining", f"{t // 60:02}:{t % 60:02}"),
+        flipctl.gauge("Time", "", 100 - t * 100 // (minutes * 60)),
         flipctl.text("OK   Start / Pause"),
         flipctl.text("Left / Right   Set minutes"),
         flipctl.text("Up   Reset"),
     ]
 
 
-app = flipctl.Detail(rows=rows, buttons=["Close", "", "", "", "Start"])
+app = flipctl.Detail(rows=rows, buttons=["Close", "", "", "", "Toggle"])
 
 
 @app.on_key

@@ -1,5 +1,6 @@
 # /// flipctl
 # name = "Blackout"
+# icon = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAOUlEQVR4nGNgGEjwHwmji6GzidKIzRDq2Eg2QLeREB9DMzobl5+pYyNZgNhQxbAR3U+E4pVyG0kCAOIhP8GySYPtAAAAAElFTkSuQmCC"
 # ///
 """Switch off every lamp on a four-by-four board."""
 
@@ -27,7 +28,7 @@ reset()
 
 def rows():
     def lamp(i):
-        s = "*" if board & (1 << i) else "."
+        s = "+" if board & (1 << i) else "-"
         return "[" + s + "]" if cursor == i else " " + s + " "
 
     return (

@@ -1,5 +1,6 @@
 # /// flipctl
 # name = "Pulse"
+# icon = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAOElEQVR4nGNgGCjwn0SMopEUS/BqxGUYXo3/cYjj1UjIEAyNWD2PRY56gUNWdOAymRSXkGcL7QEAX6Q4yGO5tFkAAAAASUVORK5CYII="
 # ///
 """A small Linux resource monitor."""
 
@@ -29,11 +30,12 @@ def rows():
     return [
         flipctl.heading("Pulse   /   System"),
         flipctl.rule(),
-        flipctl.gauge("CPU", f"{pct}%", pct),
-        flipctl.gauge("RAM", f"{used // 1024} MiB", used * 100 // ram),
+        flipctl.gauge(f"CPU  {pct}%", "", pct),
+        flipctl.gauge(f"RAM  {used * 100 // ram}%", "", used * 100 // ram),
         flipctl.gauge(
-            "Disk", f"{fs.free / 2**30:.1f} GiB free", fs.used * 100 // fs.total
+            f"Disk  {fs.used * 100 // fs.total}%", "", fs.used * 100 // fs.total
         ),
+        flipctl.pair("Free space", f"{fs.free / 2**30:.1f} GiB"),
         flipctl.pair("Uptime", f"{up // 3600}h {up // 60 % 60}m"),
     ]
 

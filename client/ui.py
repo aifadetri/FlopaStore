@@ -312,7 +312,7 @@ class Shop:
     def source_details(self):
         url = self.new_url
         can_remove = url != DEFAULT and url in self.store.urls
-        chunks = [url[p : p + 58] for p in range(0, len(url), 58)]
+        chunks = [url[p : p + 44] for p in range(0, len(url), 44)]
         actions = ["OK   Trust and load"] + (
             ["OK   Remove source"] if can_remove else []
         )
@@ -414,7 +414,7 @@ class Shop:
             self.type_key(key)
         elif self.view == "source":
             url = self.new_url
-            n = (len(url) + 57) // 58
+            n = (len(url) + 43) // 44
             if key in ("left", "right"):
                 self.part = (
                     self.part // n * n + (self.part + (1 if key == "right" else -1)) % n

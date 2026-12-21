@@ -1,6 +1,6 @@
 {
   "name": "Blackout",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "Play",
   "description": "Switch off all 16 lamps. Each press flips a cross of lights.",
   "author": "aifadetri",

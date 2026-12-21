@@ -1,6 +1,6 @@
 {
   "name": "Pulse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "System",
   "description": "Check CPU, RAM, free disk space and uptime in real time.",
   "author": "aifadetri",

@@ -1,0 +1,1 @@
+https://raw.githubusercontent.com/aifadetri/FlopaStore/refs/heads/main/games.json

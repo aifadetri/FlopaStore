@@ -13,7 +13,7 @@ import tomllib
 import urllib.parse
 import urllib.request
 
-DEFAULT = "https://raw.githubusercontent.com/aifadetri/FlopaStore/main/catalog.json"
+DEFAULT = "https://raw.githubusercontent.com/aifadetri/FlopaStore/refs/heads/main/catalog.json"
 MAX_APP = 1024 * 1024
 MAX_INDEX = 256 * 1024
 ICON_NAMES = (
@@ -79,9 +79,6 @@ class Direct(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url, limit):
-    if url.startswith("https://raw.githubusercontent.com/"):
-        # Avoid mixing cached GitHub responses across catalog revisions.
-        url += "?store=" + str(int(time.time()) // 30)
     req = urllib.request.Request(
         url, headers={"User-Agent": "FlopaStore/0.1", "Cache-Control": "no-cache"}
     )

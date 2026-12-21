@@ -1,0 +1,71 @@
+{
+  "format": "flopastore-v1",
+  "name": "FlopaStore",
+  "apps": [
+    {
+      "name": "flopaDrop",
+      "version": "0.1.0",
+      "category": "Files",
+      "description": "Transfer files and Python apps from a phone or PC over Wi-Fi.",
+      "author": "aifadetri",
+      "icon": "flopadrop",
+      "order": 1,
+      "id": "flopadrop",
+      "file": "apps/flopadrop/flopaDrop.fap.py",
+      "size": 76602,
+      "sha256": "ddb235b787fc0b21a6fb64a1129a10008839e8d8e2134328d3ec1bd5fc7fbc83"
+    },
+    {
+      "name": "Pulse",
+      "version": "1.0.0",
+      "category": "System",
+      "description": "Check CPU, RAM, free disk space and uptime in real time.",
+      "author": "aifadetri",
+      "icon": "pulse",
+      "order": 2,
+      "id": "pulse",
+      "file": "apps/pulse/Pulse.fap.py",
+      "size": 1269,
+      "sha256": "d6a898eceb43a29ce20d88bb090792250f8a6fa4d98ad843caaa97580ce4ae66"
+    },
+    {
+      "name": "Focus",
+      "version": "1.0.0",
+      "category": "Tools",
+      "description": "A distraction-free countdown. Set a session, pause and resume.",
+      "author": "aifadetri",
+      "icon": "focus",
+      "order": 3,
+      "id": "focus",
+      "file": "apps/focus/Focus.fap.py",
+      "size": 1466,
+      "sha256": "c6af1ccb5da1021a9423edbaa8de9d3312d7e8fb5afb2b8dd73e19bce77baff2"
+    },
+    {
+      "name": "Dice Deck",
+      "version": "1.0.0",
+      "category": "Play",
+      "description": "Roll up to six dice, from D4 to D100, for your tabletop games.",
+      "author": "aifadetri",
+      "icon": "dice",
+      "order": 4,
+      "id": "dice",
+      "file": "apps/dice/DiceDeck.fap.py",
+      "size": 1036,
+      "sha256": "c4ec029c3e5a60118299c1dc7abe8abc9b2845d96bbf486f27f5b974734e0904"
+    },
+    {
+      "name": "Blackout",
+      "version": "1.0.0",
+      "category": "Play",
+      "description": "Switch off all 16 lamps. Each press flips a cross of lights.",
+      "author": "aifadetri",
+      "icon": "lights",
+      "order": 5,
+      "id": "lights",
+      "file": "apps/lights/Blackout.fap.py",
+      "size": 1489,
+      "sha256": "a2e99ad8b33953abbd7ed325478939950d8a852ea6f3570850fb6ff9b94a4fa6"
+    }
+  ]
+}

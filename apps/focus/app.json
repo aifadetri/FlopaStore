@@ -1,0 +1,9 @@
+{
+  "name": "Focus",
+  "version": "1.0.0",
+  "category": "Tools",
+  "description": "A distraction-free countdown. Set a session, pause and resume.",
+  "author": "aifadetri",
+  "icon": "focus",
+  "order": 3
+}

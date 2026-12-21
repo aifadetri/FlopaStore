@@ -1,0 +1,9 @@
+{
+  "name": "flopaDrop",
+  "version": "0.1.0",
+  "category": "Files",
+  "description": "Transfer files and Python apps from a phone or PC over Wi-Fi.",
+  "author": "aifadetri",
+  "icon": "flopadrop",
+  "order": 1
+}

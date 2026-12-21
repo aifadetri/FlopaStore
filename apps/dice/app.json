@@ -1,0 +1,9 @@
+{
+  "name": "Dice Deck",
+  "version": "1.0.0",
+  "category": "Play",
+  "description": "Roll up to six dice, from D4 to D100, for your tabletop games.",
+  "author": "aifadetri",
+  "icon": "dice",
+  "order": 4
+}

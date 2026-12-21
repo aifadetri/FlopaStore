@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330">
+<title>FlopaStore • A community app store for FlipCTL</title>
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path fill="#231c15" opacity=".17" d="M0 0h2v2H0z"/></pattern>
+<path id="star" d="M0 6h6V0h6v6h6v6h-6v6H6v-6H0z"/>
+</defs>
+<rect width="1200" height="330" rx="26" fill="#211a17"/>
+<rect x="4" y="4" width="1190" height="316" rx="23" fill="#ff9214"/>
+<rect x="4" y="4" width="1190" height="316" rx="23" fill="url(#grid)"/>
+<g fill="#211a17">
+<rect x="58" y="54" width="292" height="38" rx="7"/>
+<text x="204" y="80" text-anchor="middle" fill="#fff5df" font-family="monospace" font-size="19" font-weight="bold" letter-spacing="2">FLIPCTL / COMMUNITY</text>
+<text x="52" y="202" font-family="monospace" font-size="109" font-weight="bold" letter-spacing="-7">FlopaStore</text>
+<text x="59" y="261" font-family="monospace" font-size="26" font-weight="bold">Free apps for Flipper One</text>
+<g transform="translate(740 12) scale(6)" shape-rendering="crispEdges">
+<path d="M6 43h57v2H6zM14 9h3V6h33v3h3v3h2v4h2v4h2v7h-3v15H11V27H8v-7h2v-4h2v-4h2z"/>
+<path fill="#fff6e2" d="M13 25h41v16H13zM16 11h35v3H16zm3-3h29v2H19z"/>
+<path d="M15 28h17v11H15zm21 0h14v14H36z"/>
+<path fill="#ff9214" d="M17 30h13v7H17zm21 0h10v11H38z"/>
+<path d="M39 35h2v2h-2zM21 32h5v1h-5z"/>
+<path fill="#fff6e2" d="M10 21h7v4h-7zm2-4h5v4h-5zm2-3h5v4h-5zm12 0h5v11h-7v-4h2zm12 0h5v7h2v4h-7zm11 0h4v4h2v3h2v4h-7v-7h-1z"/>
+<path fill="#ff9214" d="M18 22h5v3h-5zm14 0h5v3h-5zm14 0h3v3h-3z"/>
+<path d="M28 0h11v2h2v8h-2v2H28v-2h-2V2h2z"/>
+<path fill="#ff9214" d="M28 2h11v8H28z"/>
+<path d="M32 3h3v3h2v1h-2v1h-1v1h-1V8h-1V7h-2V6h2z"/>
+</g>
+<use href="#star" x="735" y="165"/><use href="#star" x="808" y="42"/><use href="#star" x="1108" y="106"/><use href="#star" x="1114" y="227"/>
+</g></svg>

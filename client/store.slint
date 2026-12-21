@@ -1,0 +1,76 @@
+import { Shell, AppKeys } from "@app/shell.slint";
+export { AppKeys }
+export struct Line { title:string, badge:string, art:image, active:bool }
+export component Storefront inherits Shell {
+    in property <string> heading;
+    in property <string> status;
+    in property <string> footer;
+    in property <image> logo;
+    in property <int> tab;
+    in property <int> mode;
+    in property <[Line]> rows;
+    in property <int> count;
+    in property <int> cursor;
+    in property <string> caption;
+    in property <string> sub;
+    in property <string> body;
+    in property <string> action;
+    in property <image> art;
+    in property <[string]> letters;
+    in property <int> selected;
+    in property <string> empty;
+    Rectangle {
+        x:0px; y:0px; width:256px; height:21px; background:black;
+        Image { x:5px; y:4px; width:12px; height:12px; source:root.logo; image-rendering:pixelated; }
+        Text { x:22px; width:138px; text:root.heading; color:white; overflow:elide; }
+        Text { x:159px; width:91px; text:root.status; horizontal-alignment:right; color:white; overflow:elide; }
+    }
+    if root.mode==0: Rectangle {
+        y:23px; width:256px; height:101px;
+        for label[i] in ["Browse", "Library", "Sources"]: Rectangle {
+            x:3px+i*84px; y:0px; width:82px; height:18px;
+            background:root.tab==i ? black : white;
+            Text { text:label; color:root.tab==i ? white : black; horizontal-alignment:center; }
+        }
+        if root.empty!="": Text { y:29px; width:256px; height:48px; text:root.empty; horizontal-alignment:center; wrap:word-wrap; }
+        for item[i] in root.rows: Rectangle {
+            x:3px; y:21px+i*27px; height:25px; width:244px;
+            background:item.active ? black : white;
+            Image { x:4px; y:3px; width:18px; height:18px; image-rendering:pixelated; source:item.art; }
+            Text { x:29px; width:146px; text:item.title; overflow:elide; color:item.active ? white : black; }
+            Rectangle {
+                x:177px; y:3px; width:64px; height:19px;
+                border-width:1px; border-color:black; background:white;
+                Text { text:item.badge; horizontal-alignment:center; overflow:elide; }
+            }
+        }
+        if root.count>3: Rectangle {
+            x:251px; y:21px; height:79px; width:1px; background:black;
+            Rectangle { x:-1px; width:3px; y:root.cursor * 66px / max(1,root.count - 1); height:13px; background:black; }
+        }
+    }
+    if root.mode==1: Rectangle {
+        y:23px; width:256px; height:100px;
+        Rectangle {
+            x:5px; y:2px; width:40px; height:40px; background:black;
+            Image { x:5px; y:5px; width:30px; height:30px; source:root.art; image-rendering:pixelated; }
+        }
+        Text { x:52px; y:1px; height:19px; width:201px; text:root.caption; overflow:elide; }
+        Text { x:52px; y:21px; height:18px; width:201px; text:root.sub; overflow:elide; }
+        Text { x:6px; y:43px; width:244px; height:36px; text:root.body; wrap:char-wrap; overflow:elide; }
+        Rectangle { x:5px; y:81px; width:246px; height:19px; background:black;
+            Text { text:root.action; color:white; horizontal-alignment:center; overflow:elide; }
+        }
+    }
+    if root.mode==2: Rectangle {
+        y:23px; width:256px; height:100px;
+        Text { x:4px; y:0px; width:247px; height:18px; text:root.caption; horizontal-alignment:right; }
+        for key[i] in root.letters: Rectangle {
+            x:i>=40 ? 3px+(i - 40)*63px : 3px+mod(i, 10)*25px; y:20px+floor(i/10)*16px; height:16px; width:i>=40 ? 62px : 24px;
+            background: root.selected==i ? black : white;
+            Text { text:key; color:root.selected==i ? white : black; horizontal-alignment:center; }
+        }
+    }
+    Rectangle { y:125px; width:256px; height:1px; background:black; }
+    Text { y:126px; width:256px; height:18px; text:root.footer; horizontal-alignment:center; overflow:elide; }
+}

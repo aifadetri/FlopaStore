@@ -27,8 +27,8 @@ export component Storefront inherits Shell {
     }
     if root.mode==0: Rectangle {
         y:23px; width:256px; height:101px;
-        for label[i] in ["Browse", "Library", "Sources"]: Rectangle {
-            x:3px+i*84px; y:0px; width:82px; height:18px;
+        for label[i] in ["Browse", "Library", "Updates", "Sources"]: Rectangle {
+            x:2px+i*63px; y:0px; width:61px; height:18px;
             background:root.tab==i ? black : white;
             Text { text:label; color:root.tab==i ? white : black; horizontal-alignment:center; }
         }

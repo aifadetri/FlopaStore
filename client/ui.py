@@ -1,6 +1,7 @@
 """256 x 144 storefront. All interaction runs on the Slint event thread."""
 
 import datetime
+import textwrap
 import os, tempfile
 from pathlib import Path
 import queue
@@ -8,7 +9,20 @@ import threading
 import urllib.error
 
 if "PANEL" not in globals():
-    from client.core import DEFAULT, Store, Problem, catalog, source_url
+    from client.core import (
+        DEFAULT,
+        Store,
+        Problem,
+        catalog,
+        source_url,
+        VERSION,
+        RELEASE_NOTES,
+        FOLDERS,
+        folder,
+        version,
+        STORE_URL,
+        store_release,
+    )
     from client.icons import png, GLYPHS
 
     here = Path(__file__).parent
@@ -54,6 +68,7 @@ def main():
         render(logo=icons["shop", True])
         try:
             controller = Shop(Store(Path.home()), render, icons, slint.quit_event_loop)
+            controller.store.bind_client(__file__)
             controller.load()
         except (OSError, ValueError, Problem, TypeError, KeyError):
             render(
@@ -95,6 +110,30 @@ class Shop:
         self.address = ""
         self.letter = 0
         self.upper = False
+        self.group = "All apps"
+        self.client_state = "Check"
+        self.reopen = False
+        self.release = dict(
+            name="FlopaStore",
+            version=VERSION,
+            notes=RELEASE_NOTES,
+            category="Local",
+            author="aifadetri",
+            icon="shop",
+            description="Check for new versions of the FlopaStore client.",
+            size=0,
+        )
+        try:
+            self.set_release(store_release(store.cache(STORE_URL).read_bytes()))
+        except Exception:
+            pass
+
+    def set_release(self, item):
+        if version(item["version"]) > version(VERSION):
+            self.release = dict(self.release, **item)
+            self.client_state = "Update"
+        else:
+            self.client_state = "Current"
 
     def load(self):
         try:
@@ -116,6 +155,10 @@ class Shop:
             try:
                 if kind == "install":
                     result = self.store.install(*value)
+                elif kind == "upgrade":
+                    result = self.store.update_client(value)
+                elif kind == "check":
+                    result = self.store.check_client()
                 else:
                     result = self.store.refresh(value)
                 self.incoming.put((result, None))
@@ -147,7 +190,16 @@ class Shop:
         kind = self.pending
         self.pending = ""
         if error:
-            if kind == "sync":
+            if kind == "check":
+                self.client_state = (
+                    "Check" if self.client_state != "Update" else "Update"
+                )
+                self.message(
+                    "Update check",
+                    error,
+                    "No client info. Check Wi-Fi or try again after publication.",
+                )
+            elif kind == "sync":
                 self.label = "Offline"
                 self.draw()
             else:
@@ -156,10 +208,21 @@ class Shop:
                 )
             return
         try:
-            if kind == "install":
+            if kind == "check":
+                self.set_release(result)
+                self.index = 0
+                self.show_client()
+            elif kind == "upgrade":
+                self.reopen = True
+                self.message(
+                    "Store updated",
+                    "v" + self.item["version"],
+                    "Close and reopen FlopaStore to run the new version.",
+                )
+            elif kind == "install":
                 self.show_entries()
                 self.message(
-                    "Saved to Local",
+                    "Saved to " + result,
                     self.item["name"],
                     "Close the store. Open Apps and select your new app.",
                 )
@@ -167,11 +230,15 @@ class Shop:
                 if kind == "source":
                     self.store.select(self.new_url)
                     self.index = self.tab = 0
+                    self.group = "All apps"
                 self.feed = result
                 self.label = "Online"
                 self.show_entries()
                 self.view = "list"
-                self.draw()
+                if kind == "recheck":
+                    self.job("check", None)
+                else:
+                    self.draw()
         except (OSError, ValueError, Problem):
             self.message(
                 "Storage error",
@@ -181,7 +248,14 @@ class Shop:
 
     def show_entries(self):
         self.entries = []
+        seed = (
+            {a["sha256"]: a for a in catalog(SEED)["apps"]}
+            if self.store.url == DEFAULT
+            else {}
+        )
         for a in self.feed["apps"]:
+            if a["sha256"] in seed and "notes" not in a:
+                a = dict(a, notes=seed[a["sha256"]]["notes"])
             try:
                 badge = self.store.status(a)
             except (OSError, Problem, ValueError):
@@ -189,7 +263,30 @@ class Shop:
             self.entries.append((a["name"], badge, a.get("icon", "box"), a))
 
     def rows(self):
+        if self.tab == 0:
+            if self.view == "folders":
+                groups = ["All apps", *FOLDERS, "Local"]
+                rows = []
+                for name in groups:
+                    apps = [
+                        r
+                        for r in self.entries
+                        if name == "All apps" or folder(r[3]) == name
+                    ]
+                    if apps or name == "All apps":
+                        rows.append((name, str(len(apps)), "box", name))
+                return rows
+            return [(self.group, "Filter", "box", "filter")] + [
+                r
+                for r in self.entries
+                if self.group == "All apps" or folder(r[3]) == self.group
+            ]
         if self.tab == 2:
+            return [
+                ("FlopaStore", self.client_state, "shop", "client"),
+                ("Check updates", "Sync", "sync", "recheck"),
+            ] + [r for r in self.entries if r[1] == "Update"]
+        if self.tab == 3:
             return [
                 ("Refresh catalog", "Sync", "sync", "sync"),
                 ("Add store URL", "New", "plus", "new"),
@@ -205,7 +302,7 @@ class Shop:
                 )
                 for url in self.store.urls
             ]
-        return [r for r in self.entries if not self.tab or r[1] in ("Ready", "Update")]
+        return [r for r in self.entries if r[1] in ("Ready", "Update", "Move")]
 
     def card(self, title, sub, body, action, icon="shop", footer="Back   Return"):
         self.info = dict(
@@ -229,14 +326,18 @@ class Shop:
         count = len(rows)
         caption = "FlopaStore" if self.store.url == DEFAULT else self.feed["name"]
         state = self.label
+        if self.view == "folders":
+            caption = "Categories"
+        elif self.tab == 2 and self.view == "list":
+            caption = "Updates / " + self.feed["name"]
         if self.pending:
-            state = ("Saving" if self.pending == "install" else "Loading") + "." * (
-                self.step // 3
-            )
+            state = (
+                "Saving" if self.pending in ("install", "upgrade") else "Loading"
+            ) + "." * (self.step // 3)
         elif self.view == "list" and count and self.label == "Online":
             state = f"{self.index + 1} / {count}"
         self.render(heading=caption, status=state)
-        if self.view == "list":
+        if self.view in ("list", "folders"):
             start = min(max(0, self.index - 1), max(0, count - 3))
             self.render(
                 mode=0,
@@ -261,7 +362,9 @@ class Shop:
                         rows[start : start + 3], start
                     )
                 ],
-                footer="L/R   Tabs     OK   Select     Back   Exit",
+                footer="OK   Filter       Back   Cancel"
+                if self.view == "folders"
+                else "L/R   Tabs     OK   Select     Back   Exit",
             )
         elif self.view == "keys":
             keys = "1234567890abcdefghijklmnopqrstuvwxyz./-_"
@@ -281,22 +384,83 @@ class Shop:
         else:
             self.render(**self.info)
 
+    def show_client(self):
+        self.item, self.badge = self.release, self.client_state
+        self.client = True
+        self.detail()
+
     def detail(self):
         a = self.item
-        size = str(max(1, (a["size"] + 1023) // 1024)) + " KB"
         self.view = "detail"
+        self.dest = self.store.client.parent.name if self.client else folder(a)
+        if self.badge == "Ready":
+            self.dest = self.store.locate(a).parent.name
+        current = (
+            VERSION
+            if self.client
+            else self.store.records.get(self.store.path(a).name, {}).get("version")
+        )
+        info = (
+            "Apps/"
+            + self.dest
+            + "  /  "
+            + str(max(1, (a["size"] + 1023) // 1024))
+            + " KB"
+            if a["size"]
+            else "Installed v" + VERSION
+        )
+        notes = a.get("notes", "No release notes supplied.")
+        changes = "v" + a["version"] + "   What's new"
+        if self.badge == "Update":
+            changes = "v" + current + "  ->  v" + a["version"]
+        self.pages = []
+        for sub, body in ((info, a["description"]), (changes, notes)):
+            lines = textwrap.wrap(body, 34)
+            self.pages.extend(
+                (sub, "\n".join(lines[i : i + 2])) for i in range(0, len(lines), 2)
+            )
+            if sub == info:
+                self.first_note = len(self.pages)
+        self.part = (
+            self.first_note if self.badge in ("Update", "Current", "Check") else 0
+        )
+        self.detail_page()
+
+    def detail_page(self):
+        a = self.item
         action = {
             "Ready": "Installed  /  Open from Apps",
+            "Move": "OK   Move to " + self.dest,
             "Update": "OK   Review update",
             "Local": "Local file protected",
             "Get": "OK   Review install",
+            "Check": "OK   Check store version",
+            "Current": "Up to date   /   OK   Recheck",
         }[self.badge]
         self.card(
             a["name"] + "   v" + a["version"],
-            a["category"] + "   /   " + size + "   /   " + a["author"],
-            a["description"],
+            *self.pages[self.part],
             action,
             a.get("icon", "box"),
+            f"L/R   Info + notes   {self.part + 1}/{len(self.pages)}     Back",
+        )
+
+    def confirm(self):
+        self.view = "confirm"
+        title = {"Get": "Install ", "Update": "Update ", "Move": "Move "}[self.badge]
+        src = DEFAULT if self.client else self.store.url
+        body = "Save in Apps/" + self.dest + ". Only install code you trust."
+        if self.badge == "Move":
+            body = "Move the managed file to Apps/" + self.dest + "?"
+        if self.client:
+            body = "Replace FlopaStore. Reopen the app to finish."
+        self.card(
+            title + self.item["name"] + "?",
+            urllib.parse.urlsplit(src).hostname,
+            body,
+            "OK   Confirm",
+            "box",
+            "Back   Cancel",
         )
 
     def prompt_source(self, url):
@@ -332,7 +496,23 @@ class Shop:
         if not rows:
             return
         _, badge, _, value = rows[self.index]
-        if self.tab != 2:
+        if self.view == "folders":
+            self.group = value
+            self.view = "list"
+            self.index = 1
+            self.draw()
+        elif value == "filter":
+            self.view = "folders"
+            self.index = next(
+                (i for i, r in enumerate(self.rows()) if r[3] == self.group), 0
+            )
+            self.draw()
+        elif value == "client":
+            self.show_client()
+        elif value == "recheck":
+            self.job("recheck", self.store.url)
+        elif self.tab != 3:
+            self.client = False
             self.item, self.badge = value, badge
             self.detail()
         elif value == "sync":
@@ -401,11 +581,13 @@ class Shop:
         if not key:
             return
         if self.pending:
-            if key == "back" and self.pending != "install":
+            if key == "back" and self.pending not in ("install", "upgrade"):
                 self.quit()
             return
         if key == "back" or self.view == "message" and key == "ok":
-            if self.view == "list":
+            if self.view == "folders":
+                self.index = 0
+            if self.view == "list" or self.reopen:
                 self.quit()
                 return
             self.view = "list"
@@ -436,15 +618,16 @@ class Shop:
                         )
                         return
                     self.tab = self.index = 0
+                    self.group = "All apps"
                     self.view = "list"
                     self.load()
                 else:
                     self.job("source", url)
                 return
             self.source_details()
-        elif self.view == "list":
-            if key in ("left", "right"):
-                self.tab = (self.tab + (1 if key == "right" else -1)) % 3
+        elif self.view in ("list", "folders"):
+            if key in ("left", "right") and self.view == "list":
+                self.tab = (self.tab + (1 if key == "right" else -1)) % 4
                 self.index = 0
             elif key in ("up", "down"):
                 self.index = (self.index + (1 if key == "down" else -1)) % max(
@@ -454,17 +637,17 @@ class Shop:
                 self.choose()
                 return
             self.draw()
-        elif self.view == "detail" and key == "ok" and self.badge in ("Update", "Get"):
-            self.view = "confirm"
-            title = "Update " if self.badge == "Update" else "Install "
-            self.card(
-                title + self.item["name"] + "?",
-                urllib.parse.urlsplit(self.store.url).hostname,
-                "Python apps run as you. Only install code you trust.",
-                "OK   Confirm",
-                "box",
-                "Back   Cancel",
-            )
+        elif self.view == "detail":
+            if key in ("left", "right"):
+                self.part = (self.part + (1 if key == "right" else -1)) % len(
+                    self.pages
+                )
+                self.detail_page()
+            elif key == "ok":
+                if self.badge in ("Check", "Current"):
+                    self.job("check", None)
+                elif self.badge in ("Update", "Get", "Move"):
+                    self.confirm()
         elif self.view == "confirm" and key == "ok":
             self.view = "sending"
             self.card(
@@ -475,7 +658,10 @@ class Shop:
                 "sync",
                 "",
             )
-            self.job("install", (self.item, self.badge))
+            if self.client:
+                self.job("upgrade", self.item)
+            else:
+                self.job("install", (self.item, self.badge))
 
 
 if __name__ == "__main__":

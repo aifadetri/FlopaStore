@@ -1,9 +1,10 @@
 {
   "name": "Blackout",
   "version": "1.0.1",
-  "category": "Play",
+  "category": "Games",
   "description": "Switch off all 16 lamps. Each press flips a cross of lights.",
   "author": "aifadetri",
   "icon": "lights",
-  "order": 5
+  "order": 5,
+  "notes": "Play a 4 x 4 puzzle with a move counter and a fresh board on restart."
 }

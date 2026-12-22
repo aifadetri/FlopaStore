@@ -1,0 +1,9 @@
+{
+  "format": "flopastore-client-v1",
+  "name": "FlopaStore",
+  "version": "0.2.0",
+  "notes": "Browse by folder, read release notes and update apps or FlopaStore from the Updates tab.",
+  "sha256": "2c7780e51474f13938637566cc263bc5b57809ef3f3c0b57b826784a9e7c0112",
+  "size": 47244,
+  "file": "packages/2c7780e51474f13938637566cc263bc5b57809ef3f3c0b57b826784a9e7c0112/FlopaStore.fap.py"
+}

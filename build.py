@@ -2,8 +2,17 @@
 
 import json
 import base64
+import shutil
 from pathlib import Path
-from client.core import check_script, catalog, digest
+from client.core import (
+    check_script,
+    catalog,
+    digest,
+    VERSION,
+    RELEASE_NOTES,
+    FOLDERS,
+    store_release,
+)
 from client.icons import png
 
 root = Path(__file__).parent.resolve()
@@ -22,6 +31,8 @@ def build_catalog():
             size=len(data),
             sha256=digest(data),
         )
+        if info["category"] not in FOLDERS or not info.get("notes"):
+            raise ValueError(f"{p}: choose a native category and add release notes")
         check_script(data, info)
         entries.append(info)
         packages[info["file"]] = data
@@ -41,7 +52,7 @@ def build_catalog():
             raise ValueError(f"Package conflict at {dest}")
         dest.write_bytes(data)
     (root / "catalog.json").write_bytes(raw)
-    games = [entry for entry in entries if entry["category"] == "Play"]
+    games = [entry for entry in entries if entry["category"] == "Games"]
     second = (
         json.dumps(
             dict(format="flopastore-v1", name="Play Shelf", apps=games), indent=2
@@ -67,7 +78,7 @@ def build():
             '# name = "FlopaStore"',
             '# icon = "data:image/png;base64,' + icon + '"',
             "# ///",
-            "# https://github.com/aifadetri/FlopaStore · 0.1.0",
+            f"# https://github.com/aifadetri/FlopaStore · {VERSION}",
             source("core.py"),
             source("icons.py"),
             "SEED=" + repr(raw),
@@ -79,6 +90,51 @@ def build():
     out = root / "dist/FlopaStore.fap.py"
     out.parent.mkdir(exist_ok=True)
     out.write_text(bundle, encoding="utf-8")
+    data = out.read_bytes()
+    rel = dict(
+        format="flopastore-client-v1",
+        name="FlopaStore",
+        version=VERSION,
+        notes=RELEASE_NOTES,
+        sha256=digest(data),
+        size=len(data),
+        file=f"packages/{digest(data)}/FlopaStore.fap.py",
+    )
+    index = (json.dumps(rel, indent=2) + "\n").encode()
+    store_release(index)
+    check_script(data, rel)
+    (root / "store.json").write_bytes(index)
+    package = root / rel["file"]
+    package.parent.mkdir(exist_ok=True, parents=True)
+    package.write_bytes(data)
+    checks = []
+    for name in ("FlopaStore.fap.py", "flopastore.txt"):
+        if name.endswith(".txt"):
+            shutil.copyfile(root / name, out.parent / name)
+        checks.append(f"{digest((out.parent / name).read_bytes())}  {name}\n")
+    (out.parent / "SHA256SUMS").write_text("".join(checks))
+    site = out.parent / "site"
+    shutil.copytree(root / "website", site, dirs_exist_ok=True)
+    (site / "guide.json").write_text(
+        json.dumps(
+            dict(
+                folders=FOLDERS,
+                sample=json.loads((root / "apps/focus/app.json").read_text()),
+            )
+        )
+    )
+    for name in (
+        "catalog.json",
+        "store.json",
+        "games.json",
+        "flopastore.txt",
+        "CONTRIBUTING.md",
+    ):
+        shutil.copyfile(root / name, site / name)
+    for item in [*catalog(raw)["apps"], rel]:
+        dest = site / item["file"]
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(root / item["file"], dest)
     print("FlopaStore", out.stat().st_size, "bytes,", len(catalog(raw)["apps"]), "apps")
 
 

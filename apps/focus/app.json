@@ -1,9 +1,10 @@
 {
   "name": "Focus",
   "version": "1.0.1",
-  "category": "Tools",
+  "category": "System",
   "description": "A distraction-free countdown. Set a session, pause and resume.",
   "author": "aifadetri",
   "icon": "focus",
-  "order": 3
+  "order": 3,
+  "notes": "Set a countdown with the D-pad. Pause and resume with OK."
 }

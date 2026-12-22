@@ -1,7 +1,8 @@
 ![FlopaStore — free apps for Flipper One](media/store.svg)
 
 <p align="center">
-  <strong><a href="https://github.com/aifadetri/FlopaStore/releases/latest/download/FlopaStore.fap.py">Download FlopaStore.fap.py</a></strong>
+  <strong><a href="https://aifadetri.github.io/FlopaStore/">Browse the store</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/aifadetri/FlopaStore/releases/latest/download/FlopaStore.fap.py">Download FlopaStore.fap.py</a>
   &nbsp; · &nbsp; <a href="https://github.com/aifadetri/FlopaStore/releases">Releases</a>
   &nbsp; · &nbsp; <a href="client/">Client source</a>
   &nbsp; · &nbsp; <a href="CONTRIBUTING.md">Publish an app</a>
@@ -10,9 +11,9 @@
 
 **FlopaStore is a free community app store for FlipCTL.** Browse a live GitHub catalog on the 256 × 144 display, check what’s installed and choose which apps to update. Bring your own HTTPS catalog or use the included one. No account is required.
 
-| Browse | Review before installing |
+| Browse | Read release notes |
 |:---:|:---:|
-| ![Browse five apps on FlipCTL](media/pbrowse.png) | ![Pulse listing and version](media/pdetail.png) |
+| ![Games on FlipCTL](website/screens/pgames.png) | ![Release notes](website/screens/pupdate.png) |
 
 ## Install the client
 
@@ -48,22 +49,31 @@ Open **Apps → Local → FlopaStore**. Connect to the internet for new download
 
 | Buttons | Action |
 |---|---|
-| Left / Right | Switch between **Browse**, **Library** and **Sources** |
+| Left / Right | Switch between **Browse**, **Library**, **Updates** and **Sources**. On a listing, page through the description and release notes |
 | Up / Down | Select an app or source |
 | OK · A on flopaNX | Open details, review the source, then confirm the download |
 | Back · B on flopaNX | Cancel or return. From a list, close FlopaStore |
 
-**Get** installs a new app. **Ready** means the local file matches the catalog. **Update** is available for a newer version managed by the same source. **Local** protects an existing or modified file. Your Library shows matching apps and available updates for the selected source. Launch installed apps yourself from **Apps → Local**.
+## Browse and update
 
-| Library in FlopaStore | Installed apps in FlipCTL |
-|:---:|:---:|
-| ![The active store library](media/library.png) | ![FlipCTL showing the local app menu](media/local.png) |
+Choose **Browse → Filter**. FlopaStore uses the [FlipCTL folder names](https://github.com/flipperdevices/flipctl-apps/blob/dev/apps.toml) under `~/Apps/`. **Games** contains Dice Deck and Blackout, **System** contains Pulse and Focus, and **Network** contains flopaDrop. A copy bundled with flopaNX stays in Local for its shortcut. Only populated categories appear.
+
+| Choose a folder | Inspect an update | Play from the launcher |
+|:---:|:---:|:---:|
+| ![Categories](website/screens/pfolders.png) | ![Updates](website/screens/pupdates.png) | ![Native Games menu](website/screens/ppanel.png) |
+
+**Get** installs an app. **Ready** means the file matches the catalog. **Local** protects an existing or modified file. Use **Library → Move** to confirm moving a managed older copy out of Local. Check the destination before proceeding. FlipCTL can assign a different working directory to an app when it moves. Only the script moves.
+
+1. Choose **Updates → Check updates** to refresh the selected catalog and check the client. A client check also works directly from **Updates → FlopaStore**. Choose each external source in **Sources** to check its apps.
+2. Select an **Update** entry. Use Left and Right for version notes. Confirm the download after reviewing the source. Updates require an unchanged installation made through the same catalog.
+3. For the client, replace 0.1.0 once by copying the new file to `~/Apps/Local/FlopaStore.fap.py`. Starting with 0.2.0, use **Updates → FlopaStore**. Close and reopen the store after confirmation. No OS reboot is needed. The previous script is saved at `~/.config/flopastore/previous-client.py`.
+4. The client always reads [store.json](store.json) from this project's GitHub repository, regardless of the active app source. It checks size, hash, Python syntax, name and version before replacing its file. The source must be trusted. The manifest and package share the same origin.
 
 ## Try another store
 
 | Source manager | Play Shelf |
 |:---:|:---:|
-| ![Add and refresh sources](media/psources.png) | ![Two games in a separate catalog](media/pplay.png) |
+| ![Add and refresh sources](website/screens/psources.png) | ![Two games in a separate catalog](media/pplay.png) |
 
 The [main catalog](catalog.json) and the [games-only Play Shelf](games.json) demonstrate two independent feeds served from this repository.
 
@@ -76,7 +86,7 @@ The [main catalog](catalog.json) and the [games-only Play Shelf](games.json) dem
 
 | Enter the URL | Inspect the address |
 |:---:|:---:|
-| ![Keyboard](media/pkeyboard.png) | ![Source confirmation](media/ptrust.png) |
+| ![Keyboard](website/screens/pkeyboard.png) | ![Source confirmation](media/ptrust.png) |
 
 </details>
 
@@ -84,7 +94,7 @@ The [main catalog](catalog.json) and the [games-only Play Shelf](games.json) dem
 
 **Only install code you trust.** The app checks file size, SHA-256, Python syntax and the FlipCTL name before saving. A catalog operator controls both the package and its expected hash. These checks cannot establish whether the author is trustworthy. Installed Python apps run with the device user’s permissions. There is no automatic launch.
 
-The first release supports single-file FlipCTL Python apps up to 1 MiB. It was tested on **FlipCTL build 24 in an ARM64 flopaNX 0.12 virtual machine**. The screenshots are from that test system. Physical Switch and Flipper One testing is pending. This project is independent of Flipper Devices and Nintendo.
+FlopaStore supports single-file FlipCTL Python apps up to 1 MiB. It was tested on **FlipCTL build 24 in an ARM64 flopaNX 0.12 virtual machine**. The screenshots are from that test system. The update example uses a simulated older build and a local test catalog. Physical Switch and Flipper One testing is pending. This project is independent of Flipper Devices and Nintendo.
 
 ## Build and contribute
 
@@ -95,6 +105,14 @@ python3 build.py
 python3 -m unittest discover -s tests -v
 ```
 
-The build produces `dist/FlopaStore.fap.py` and refreshes the two JSON indexes from [apps/](apps/). The [contribution guide](CONTRIBUTING.md) covers app metadata, versioning and hosting a compatible store.
+The build creates `dist/FlopaStore.fap.py`, the catalog, the update manifest and the static website. Run `python3 -m http.server 8734 --bind 127.0.0.1 --directory dist/site` and open [the preview](http://127.0.0.1:8734/).
+
+### Submit an app
+
+1. Fork the repo. Copy [Focus](apps/focus/) into a new folder under `apps/`. Give the script a unique filename and add your listing with a category and release notes.
+2. Build and test. Include a short demo, tested FlipCTL build, permissions and distribution rights.
+3. Submit the app folder in a pull request. Maintainers review it and regenerate the catalog. Keep the ID and filename on future submissions.
+
+See [the full developer guide](CONTRIBUTING.md) for metadata, updates and third-party stores.
 
 <p align="center">Made by <a href="https://github.com/aifadetri">@aifadetri</a> · Community project</p>

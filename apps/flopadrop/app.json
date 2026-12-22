@@ -1,9 +1,10 @@
 {
   "name": "flopaDrop",
   "version": "0.1.0",
-  "category": "Files",
+  "category": "Network",
   "description": "Transfer files and Python apps from a phone or PC over Wi-Fi.",
   "author": "aifadetri",
   "icon": "flopadrop",
-  "order": 1
+  "order": 1,
+  "notes": "Pair by QR code, send files and install Python apps over Wi-Fi."
 }

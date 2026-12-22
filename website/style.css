@@ -65,3 +65,13 @@ dialog .actions{margin-top:18px}.data{color:#675d76;overflow-wrap:anywhere}dialo
 figure{margin:0}figure img{display:block;width:100%;border:5px solid var(--ink);border-radius:11px;image-rendering:pixelated}
 figcaption{font-weight:bold;margin:10px 0}
 @media(max-width:680px){.gallery{grid-template-columns:1fr}}
+
+#filters .nx-filter{display:inline-flex;align-items:center;gap:8px;background:#d6f5f4}
+#filters .nx-filter:before{content:"";width:20px;height:11px;background:linear-gradient(90deg,#79dfec 24%,#201a30 24% 76%,#ff8965 76%);border:2px solid #201a30;border-radius:5px}
+#filters .nx-filter[aria-pressed=true]{background:#27203a}
+#filters .nx-filter[aria-pressed=true]:before{border-color:white}
+.nx-intro:not([hidden]){display:flex;align-items:center;gap:22px;border-radius:17px;background:#29223c;padding:23px 27px;color:var(--paper);margin:0 0 22px;box-shadow:inset 0 2px #564773,0 3px #161126}
+.nx-intro svg{width:88px;flex:none}.nx-intro h3{font-size:21px}.nx-intro p{color:#e1d7f0;margin:5px 0 0;font-size:15px}
+.nx-intro a{margin-left:auto;color:#99ecee;font:600 14px var(--mono);white-space:nowrap}
+.nx-card{background:#f4fffe}.nx-card .foot{color:#18605d}
+@media(max-width:740px){.nx-intro:not([hidden]){flex-wrap:wrap;gap:13px;padding:20px}.nx-intro svg{width:64px}.nx-intro div{width:100%;order:3}}

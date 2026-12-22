@@ -1,0 +1,23 @@
+<div class="device" data-state="idle" role="region" aria-label="Interactive preview">
+<div class="devicebar"><b><i></i> FlopaLab</b><span id="state" aria-live="polite">Preview</span></div>
+<div class="display">
+$poster
+<canvas width="256" height="144" tabindex="0" aria-label="Live $name display. Use arrow keys, Enter and Z, X, C, V, B." hidden></canvas>
+<div class="overlay"><button id="play" type="button">▶ &nbsp; Try app</button>
+<div id="progress" hidden><div class="meter"><div></div></div><b id="stage"></b></div></div>
+</div>
+<div class="softkeys" role="group" aria-label="Screen buttons">
+<button type="button" data-key="esc" aria-label="Esc" aria-keyshortcuts="Z" title="Esc (Z)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4L20 20M20 4L4 20"/></svg></button>
+<button type="button" data-key="view" aria-label="View" aria-keyshortcuts="X" title="View (X)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5H20M4 12H20M4 19H20"/></svg></button>
+<button type="button" data-key="power" aria-label="Power" aria-keyshortcuts="C" title="Power (C)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V11M6.5 5.7a9 9 0 1 0 11 0"/></svg></button>
+<button type="button" data-key="edit" aria-label="Edit" aria-keyshortcuts="V" title="Edit (V)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4V9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+<button type="button" data-key="run" aria-label="Run" aria-keyshortcuts="B" title="Run (B)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 13l6 6L22 5"/></svg></button>
+</div>
+<div class="padbar">
+<div id="keys" aria-label="FlipCTL controls">
+<button data-key="left" aria-label="Left">←</button><button data-key="up" aria-label="Up">↑</button><button data-key="down" aria-label="Down">↓</button><button data-key="right" aria-label="Right">→</button>
+<button data-key="ok">OK</button></div>
+<div class="session"><button id="restart" title="Restart the app" aria-label="Restart">↻</button><button id="stop" title="End the preview">Stop</button></div>
+</div>
+<div class="hint">Z X C V B = Screen buttons &nbsp;·&nbsp; Enter = OK &nbsp;·&nbsp; Esc = Stop</div>
+</div>

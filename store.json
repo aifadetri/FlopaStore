@@ -1,9 +1,9 @@
 {
   "format": "flopastore-client-v1",
   "name": "FlopaStore",
-  "version": "0.2.0",
-  "notes": "Browse by folder, read release notes and update apps or FlopaStore from the Updates tab.",
-  "sha256": "2c7780e51474f13938637566cc263bc5b57809ef3f3c0b57b826784a9e7c0112",
-  "size": 47244,
-  "file": "packages/2c7780e51474f13938637566cc263bc5b57809ef3f3c0b57b826784a9e7c0112/FlopaStore.fap.py"
+  "version": "0.3.0",
+  "notes": "Find Switch-only apps on flopaNX. Shared apps and their updates stay available on both platforms.",
+  "sha256": "bf9330a268ce8532a2034aeff23450566ea02b5f0bb06cfb484e7c192ed7f610",
+  "size": 55930,
+  "file": "packages/bf9330a268ce8532a2034aeff23450566ea02b5f0bb06cfb484e7c192ed7f610/FlopaStore.fap.py"
 }

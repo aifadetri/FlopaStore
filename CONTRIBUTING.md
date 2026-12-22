@@ -18,6 +18,14 @@ python3 -m http.server 8734 --bind 127.0.0.1 --directory dist/site
 
 Preview at [127.0.0.1:8734](http://127.0.0.1:8734/). The installed client uses the public GitHub catalog. A local web preview does not publish an app.
 
+### Switch-only apps
+
+For an app that depends on Nintendo Switch hardware running flopaNX, add `"platform": "flopaNX"` to [app.json](apps/bt-check/app.json). Keep a normal category such as `Test Tools` to choose its launcher folder. Omit the platform field for a shared app. Unknown platform names fail the build.
+
+Switch packages appear under **Browse → Switch only** in the default FlopaStore catalog on flopaNX with FlipCTL 24. The site gives these listings a dedicated section and a still image in place of the interactive preview. Include a screenshot and a list of required hardware with the pull request. Handle missing hardware in the script as users can sideload files manually. See [BT Check](apps/bt-check/BTCheck.fap.py) for an example.
+
+The generated `flopanx.json` contains both shared and Switch apps and uses a separate format. Older clients and standard FlipCTL installations continue to use `catalog.json`. The client checks two flopaNX session sockets for compatibility. These checks guide installation and do not authenticate the device.
+
 ### Folder mapping
 
 | Category | Examples |
@@ -60,7 +68,7 @@ Use at most 26 characters for the display name, 32 for the author, 160 for the d
 
 ## Maintainer checklist
 
-Review the code and package permissions before running submitted scripts. Validate the license, filename, category, notes and version increase. Run the build and tests above in the reviewed checkout. For a new store release bump `VERSION` and update `RELEASE_NOTES` in `client/core.py` before building. Verify that `store.json` matches the built client and test an upgrade in a disposable guest. Commit the generated packages with `catalog.json`, `games.json` and `store.json`. Publish the contents of a freshly built `dist/site/` to the root of the `gh-pages` branch, preserving existing content-addressed package folders. Check the [live site](https://aifadetri.github.io/FlopaStore/) and compare the download against `dist/SHA256SUMS`. The client checks its own release through a fixed first-party URL, independently of third-party catalogs.
+Review the code and package permissions before running submitted scripts. Validate the license, filename, category, notes and version increase. Run the build and tests above in the reviewed checkout. For a new store release bump `VERSION` and update `RELEASE_NOTES` in `client/core.py` before building. Verify that `store.json` matches the built client and test an upgrade in a disposable guest. Commit the generated packages with `catalog.json`, `flopanx.json`, `games.json` and `store.json`. Publish the contents of a freshly built `dist/site/` to the root of the `gh-pages` branch, preserving existing content-addressed package folders. Check the [live site](https://aifadetri.github.io/FlopaStore/) and compare the download against `dist/SHA256SUMS`. The client checks its own release through a fixed first-party URL, independently of third-party catalogs.
 
 Keep older package folders available so a cached catalog can still fetch the exact version it lists. The builder computes the package path, byte count and SHA-256 from the actual file. Use `box` as a generic icon or choose an existing key from [icons.py](client/icons.py). Listings use printable ASCII for the panel font. The current package limit is 1 MiB. The optional Play Shelf index includes apps with category `Games`.
 

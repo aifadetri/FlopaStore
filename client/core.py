@@ -14,8 +14,11 @@ import urllib.parse
 import urllib.request
 
 DEFAULT = "https://raw.githubusercontent.com/aifadetri/FlopaStore/refs/heads/main/catalog.json"
-VERSION = "0.2.0"
-RELEASE_NOTES = "Browse by folder, read release notes and update apps or FlopaStore from the Updates tab."
+NX_CATALOG = DEFAULT.rsplit("/", 1)[0] + "/flopanx.json"
+NX_FORMAT = "flopastore-nx-v1"
+BUNDLED = {}
+VERSION = "0.3.0"
+RELEASE_NOTES = "Find Switch-only apps on flopaNX. Shared apps and their updates stay available on both platforms."
 STORE_URL = DEFAULT.rsplit("/", 1)[0] + "/store.json"
 FOLDERS = ("Games", "Network", "System", "Media", "Test Tools", "USB", "SDR")
 MAX_APP = 1024 * 1024
@@ -23,6 +26,8 @@ MAX_INDEX = 256 * 1024
 ICON_NAMES = (
     "flopadrop",
     "pulse",
+    "bluetooth",
+    "switch",
     "focus",
     "dice",
     "lights",
@@ -153,11 +158,24 @@ def store_release(raw):
     return item
 
 
-def catalog(raw):
+def on_flopanx(home):
+    # Both sockets live in the guest home exported by the Switch panel.
+    return (home / ".flopa-24/flipctl.sock").is_socket() and (
+        home / ".flopa-run/wifi.sock"
+    ).is_socket()
+
+
+def compatible(entry, is_nx):
+    platform = entry.get("platform", "all")
+    return platform == "all" or (platform == "flopaNX" and is_nx)
+
+
+def catalog(raw, *, is_nx=False):
     require(len(raw) <= MAX_INDEX, "Catalog too large")
     obj = json.loads(raw)
     require(
-        isinstance(obj, dict) and obj.get("format") == "flopastore-v1",
+        isinstance(obj, dict)
+        and obj.get("format") == (NX_FORMAT if is_nx else "flopastore-v1"),
         "Unknown catalog",
     )
     text_field(obj["name"], 32)
@@ -166,6 +184,7 @@ def catalog(raw):
     names = set()
     ids = set()
     for a in rows:
+        require(compatible(a, is_nx), "Incompatible app platform")
         for field, n in (
             ("id", 36),
             ("name", 26),
@@ -246,6 +265,7 @@ def atomic(path, data, *, replace=True):
 class Store:
     def __init__(self, home):
         self.home = Path(home).resolve()
+        self.is_nx = on_flopanx(self.home)
         self.base = self.home / ".config/flopastore"
         self.folder = self.home / "Apps/Local"
         self.client = self.folder / "FlopaStore.fap.py"
@@ -281,11 +301,18 @@ class Store:
     def cache(self, url):
         return self.base / (digest(url.encode()) + ".json")
 
+    def endpoint(self, url):
+        return NX_CATALOG if self.is_nx and url == DEFAULT else url
+
+    def decode(self, raw, url):
+        return catalog(raw, is_nx=self.is_nx and url == DEFAULT)
+
     def refresh(self, url):
         url = source_url(url)
-        raw = fetch(url, MAX_INDEX)
-        obj = catalog(raw)
-        atomic(self.cache(url), raw)
+        endpoint = self.endpoint(url)
+        raw = fetch(endpoint, MAX_INDEX)
+        obj = self.decode(raw, url)
+        atomic(self.cache(endpoint), raw)
         return obj
 
     def safe_path(self, group, name):
@@ -309,6 +336,7 @@ class Store:
         return dest
 
     def status(self, entry):
+        require(compatible(entry, self.is_nx), "Requires flopaNX")
         p = self.locate(entry)
         if not os.path.lexists(p):
             return "Get"
@@ -333,15 +361,17 @@ class Store:
         return "Local"
 
     def install(self, entry, action):
+        require(compatible(entry, self.is_nx), "Requires flopaNX")
         require(action in ("Get", "Update", "Move"), "Protected file")
         require(self.status(entry) == action, "File changed. Refresh first")
         old = self.locate(entry)
         path = self.path(entry)
-        data = (
-            old.read_bytes()
-            if action == "Move"
-            else fetch(urllib.parse.urljoin(self.url, entry["file"]), entry["size"])
-        )
+        if action == "Move":
+            data = old.read_bytes()
+        elif self.url == DEFAULT and self.is_nx and entry["sha256"] in BUNDLED:
+            data = BUNDLED[entry["sha256"]]
+        else:
+            data = fetch(urllib.parse.urljoin(self.url, entry["file"]), entry["size"])
         check_script(data, entry)
         require(
             self.status(entry) == action and old == self.locate(entry),

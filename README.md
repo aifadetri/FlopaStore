@@ -30,6 +30,14 @@ Download **[FlopaStore.fap.py](https://github.com/aifadetri/FlopaStore/releases/
 
 Open **Apps → Local → FlopaStore**. Connect to the internet for new downloads. The list refreshes on launch and the last catalog stays available offline.
 
+## Switch only
+
+**Upgrading from 0.2.0?** Open **Updates → FlopaStore**, check for the new version and confirm the download. Close and reopen FlopaStore. No firmware update is needed.
+
+On flopaNX with FlipCTL 24, open **FlopaStore → Browse → Switch only**. Starting with client 0.3.0, this section has its own catalog. Shared apps remain in the regular list. The [BT Check](apps/bt-check/) starter is bundled with the client and can be installed offline in **Apps → Test Tools**. It reads local controller visibility, software and hardware radio blocks, and the number of visible Bluetooth links. It does not pair with or scan for other devices.
+
+[Submit a Switch app](CONTRIBUTING.md#switch-only-apps) · [Browse Switch apps](https://aifadetri.github.io/FlopaStore/?platform=flopaNX#apps)
+
 ## On the shelf
 
 | App and source | What it does |
@@ -100,7 +108,7 @@ The [main catalog](catalog.json) and the [games-only Play Shelf](games.json) dem
 
 **Only install code you trust.** The app checks file size, SHA-256, Python syntax and the FlipCTL name before saving. A catalog operator controls both the package and its expected hash. These checks cannot establish whether the author is trustworthy. Installed Python apps run with the device user’s permissions. There is no automatic launch.
 
-FlopaStore supports single-file FlipCTL Python apps up to 1 MiB. It was tested on **FlipCTL build 24 in an ARM64 flopaNX 0.12 virtual machine**. The screenshots are from that test system. The update example uses a simulated older build and a local test catalog. Physical Switch and Flipper One testing is pending. This project is independent of Flipper Devices and Nintendo.
+FlopaStore supports single-file FlipCTL Python apps up to 1 MiB. The client was tested with **FlipCTL build 24 on virtual ARM64 flopaNX 0.12 and 0.13 systems**. The screenshots are from these virtual systems. The update example uses a simulated older build and a local test catalog. Physical Switch and Flipper One testing is pending. This project is independent of Flipper Devices and Nintendo.
 
 ## Build and contribute
 

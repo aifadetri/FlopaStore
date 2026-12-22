@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s)
 const repo='https://github.com/aifadetri/FlopaStore'
 const styles={
+ bluetooth:['#88dfea','M7 0h2v2h2v2h2v2h-2v2H9v1h2v2h2v2h-2v2H9v1H7v-5H5v2H3v-2h2V9h2V7H5V5H3V3h2v2h2zM9 4v2h2V4zm0 7v2h2v-2z'],
  flopadrop:['#ffac72','M7 1h2v5h3L8 10 4 6h3zM1 4h3v2H3v7h10V6h-1V4h3v11H1z'],
  pulse:['#95dfc3','M0 2h16v10H9v1h3v2H4v-2h3v-1H0ZM2 4v6h12V4Z M2 7h3V6h1V5h2v2h1v1h1V7h4v1h-3v1H8V8H7V7H6v1H2Z'],
  focus:['#ffd269','M5 0h6v2H9v1h2v1h2V3h2v2h-1v2h1v5h-1v2h-2v1h-2v1H6v-1H4v-1H2v-2H1V7h1V5h2V4h2V3h1V2H5ZM6 5v1H4v2H3v3h1v2h2v1h4v-1h2v-2h1V8h-1V6h-2V5Z M7 6h2v3h2v2H7Z'],
@@ -30,13 +31,14 @@ function artwork(a){
  return icon
 }
 function listing(a){
- const card=node('article',null,'card')
+ const nx=a.platform==='flopaNX'
+ const card=node('article',null,nx?'card nx-card':'card')
  const body=link('', 'apps/'+a.id+'/', 'cardlink')
  const top=node('div',null,'top')
  const title=node('div')
  title.append(node('h3',a.name),node('span',a.category+'  ·  v'+a.version,'tag'))
  top.append(artwork(a),title)
- body.append(top,node('p',a.description),node('span','View & try  →','foot'))
+ body.append(top,node('p',a.description),node('span',nx?'Switch only  →':'View & try  →','foot'))
  const download=link('↓  '+size(a),a.file,'quick',true)
  download.setAttribute('aria-label','Download '+a.name)
  card.append(body,download)

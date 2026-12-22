@@ -1,0 +1,91 @@
+{
+  "format": "flopastore-nx-v1",
+  "name": "FlopaStore",
+  "apps": [
+    {
+      "name": "flopaDrop",
+      "version": "0.1.0",
+      "category": "Network",
+      "description": "Transfer files and Python apps from a phone or PC over Wi-Fi.",
+      "author": "aifadetri",
+      "icon": "flopadrop",
+      "order": 1,
+      "notes": "Pair by QR code, send files and install Python apps over Wi-Fi.",
+      "id": "flopadrop",
+      "file": "packages/ddb235b787fc0b21a6fb64a1129a10008839e8d8e2134328d3ec1bd5fc7fbc83/flopaDrop.fap.py",
+      "size": 76602,
+      "sha256": "ddb235b787fc0b21a6fb64a1129a10008839e8d8e2134328d3ec1bd5fc7fbc83"
+    },
+    {
+      "name": "Pulse",
+      "version": "1.0.1",
+      "category": "System",
+      "description": "Check CPU, RAM, free disk space and uptime in real time.",
+      "author": "aifadetri",
+      "icon": "pulse",
+      "order": 2,
+      "notes": "Read uptime, RAM, CPU load and disk usage on one live panel.",
+      "id": "pulse",
+      "file": "packages/86bddcd92d963468aaf585fef16af4a38d2f0a914c2b8e459f199c43f4fc7a62/Pulse.fap.py",
+      "size": 1527,
+      "sha256": "86bddcd92d963468aaf585fef16af4a38d2f0a914c2b8e459f199c43f4fc7a62"
+    },
+    {
+      "name": "Focus",
+      "version": "1.0.1",
+      "category": "System",
+      "description": "A distraction-free countdown. Set a session, pause and resume.",
+      "author": "aifadetri",
+      "icon": "focus",
+      "order": 3,
+      "notes": "Set a countdown with the D-pad. Pause and resume with OK.",
+      "id": "focus",
+      "file": "packages/adc19062a67edfa2e1a2cc1120668ed18921d44c89640a4dfb5f28c4ee0ddcbe/Focus.fap.py",
+      "size": 1670,
+      "sha256": "adc19062a67edfa2e1a2cc1120668ed18921d44c89640a4dfb5f28c4ee0ddcbe"
+    },
+    {
+      "name": "Dice Deck",
+      "version": "1.0.1",
+      "category": "Games",
+      "description": "Roll up to six dice, from D4 to D100, for your tabletop games.",
+      "author": "aifadetri",
+      "icon": "dice",
+      "order": 4,
+      "notes": "Choose D4 through D100 and roll up to six dice together.",
+      "id": "dice",
+      "file": "packages/412e5ff6456f836a432bf7c46ae8e1dd913ecccdb4c27709989fff663d00ede7/DiceDeck.fap.py",
+      "size": 1214,
+      "sha256": "412e5ff6456f836a432bf7c46ae8e1dd913ecccdb4c27709989fff663d00ede7"
+    },
+    {
+      "name": "Blackout",
+      "version": "1.0.1",
+      "category": "Games",
+      "description": "Switch off all 16 lamps. Each press flips a cross of lights.",
+      "author": "aifadetri",
+      "icon": "lights",
+      "order": 5,
+      "notes": "Play a 4 x 4 puzzle with a move counter and a fresh board on restart.",
+      "id": "lights",
+      "file": "packages/9dbdde16c385333b61526a5f73a86add5fa76f13851512c6ce9d035ee3818fba/Blackout.fap.py",
+      "size": 1675,
+      "sha256": "9dbdde16c385333b61526a5f73a86add5fa76f13851512c6ce9d035ee3818fba"
+    },
+    {
+      "name": "BT Check",
+      "version": "1.0.0",
+      "platform": "flopaNX",
+      "category": "Test Tools",
+      "description": "Check the Bluetooth adapter, radio blocks and active links on your Switch.",
+      "author": "aifadetri",
+      "icon": "bluetooth",
+      "order": 10,
+      "notes": "Live adapter diagnostics on flopaNX. Check soft and hardware blocks separately. No pairing or scanning.",
+      "id": "bt-check",
+      "file": "packages/4d3ab6618f79ae552aa08ebfd59a83e58c9cb0ab999fa96ebf2a10c831979ca3/BTCheck.fap.py",
+      "size": 1943,
+      "sha256": "4d3ab6618f79ae552aa08ebfd59a83e58c9cb0ab999fa96ebf2a10c831979ca3"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "BT Check",
+  "version": "1.0.0",
+  "platform": "flopaNX",
+  "category": "Test Tools",
+  "description": "Check the Bluetooth adapter, radio blocks and active links on your Switch.",
+  "author": "aifadetri",
+  "icon": "bluetooth",
+  "order": 10,
+  "notes": "Live adapter diagnostics on flopaNX. Check soft and hardware blocks separately. No pairing or scanning."
+}

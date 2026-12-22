@@ -11,6 +11,7 @@ from client.core import (
     VERSION,
     RELEASE_NOTES,
     FOLDERS,
+    NX_FORMAT,
     store_release,
 )
 from client.icons import png
@@ -38,6 +39,12 @@ def build_catalog():
         entries.append(info)
         packages[info["file"]] = data
     entries.sort(key=lambda e: (e.get("order", 999), e["id"]))
+    nx_raw = (
+        json.dumps(dict(format=NX_FORMAT, name="FlopaStore", apps=entries), indent=2)
+        + "\n"
+    ).encode()
+    catalog(nx_raw, is_nx=True)
+    entries = [a for a in entries if a.get("platform", "all") == "all"]
     raw = (
         json.dumps(
             dict(format="flopastore-v1", name="FlopaStore", apps=entries), indent=2
@@ -53,6 +60,7 @@ def build_catalog():
             raise ValueError(f"Package conflict at {dest}")
         dest.write_bytes(data)
     (root / "catalog.json").write_bytes(raw)
+    (root / "flopanx.json").write_bytes(nx_raw)
     games = [entry for entry in entries if entry["category"] == "Games"]
     second = (
         json.dumps(
@@ -62,11 +70,17 @@ def build_catalog():
     ).encode()
     catalog(second)
     (root / "games.json").write_bytes(second)
-    return raw
+    return raw, nx_raw
 
 
 def build():
-    raw = build_catalog()
+    raw, nx_raw = build_catalog()
+    all_apps = catalog(nx_raw, is_nx=True)["apps"]
+    starter = {
+        a["sha256"]: (root / a["file"]).read_bytes()
+        for a in all_apps
+        if a["id"] == "bt-check" and a.get("platform") == "flopaNX"
+    }
     icon = base64.b64encode(png("shop", menu=True)).decode()
 
     def source(name):
@@ -83,6 +97,8 @@ def build():
             source("core.py"),
             source("icons.py"),
             "SEED=" + repr(raw),
+            "NX_SEED=" + repr(nx_raw),
+            "BUNDLED.update(" + repr(starter) + ")",
             "PANEL=" + repr(source("store.slint")),
             source("ui.py"),
         ]
@@ -126,18 +142,19 @@ def build():
     )
     for name in (
         "catalog.json",
+        "flopanx.json",
         "store.json",
         "games.json",
         "flopastore.txt",
         "CONTRIBUTING.md",
     ):
         shutil.copyfile(root / name, site / name)
-    for item in [*catalog(raw)["apps"], rel]:
+    for item in [*all_apps, rel]:
         dest = site / item["file"]
         dest.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(root / item["file"], dest)
-    pages(site, catalog(raw)["apps"])
-    print("FlopaStore", out.stat().st_size, "bytes,", len(catalog(raw)["apps"]), "apps")
+    pages(site, all_apps)
+    print("FlopaStore", out.stat().st_size, "bytes,", len(all_apps), "apps")
 
 
 if __name__ == "__main__":

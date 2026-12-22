@@ -13,7 +13,7 @@ if "PANEL" not in globals():
         DEFAULT,
         Store,
         Problem,
-        catalog,
+        compatible,
         source_url,
         VERSION,
         RELEASE_NOTES,
@@ -28,6 +28,7 @@ if "PANEL" not in globals():
     here = Path(__file__).parent
     PANEL = (here / "store.slint").read_text()
     SEED = (here.parent / "catalog.json").read_bytes()
+    NX_SEED = (here.parent / "flopanx.json").read_bytes()
 
 
 def main():
@@ -135,12 +136,18 @@ class Shop:
         else:
             self.client_state = "Current"
 
+    def seed(self):
+        return self.store.decode(NX_SEED if self.store.is_nx else SEED, DEFAULT)
+
     def load(self):
         try:
-            self.feed = catalog(self.store.cache(self.store.url).read_bytes())
+            endpoint = self.store.endpoint(self.store.url)
+            self.feed = self.store.decode(
+                self.store.cache(endpoint).read_bytes(), self.store.url
+            )
         except Exception:
             self.feed = (
-                catalog(SEED)
+                self.seed()
                 if self.store.url == DEFAULT
                 else {"name": "External", "apps": []}
             )
@@ -249,11 +256,13 @@ class Shop:
     def show_entries(self):
         self.entries = []
         seed = (
-            {a["sha256"]: a for a in catalog(SEED)["apps"]}
+            {a["sha256"]: a for a in self.seed()["apps"]}
             if self.store.url == DEFAULT
             else {}
         )
         for a in self.feed["apps"]:
+            if not compatible(a, self.store.is_nx):
+                continue
             if a["sha256"] in seed and "notes" not in a:
                 a = dict(a, notes=seed[a["sha256"]]["notes"])
             try:
@@ -261,24 +270,34 @@ class Shop:
             except (OSError, Problem, ValueError):
                 badge = "Local"
             self.entries.append((a["name"], badge, a.get("icon", "box"), a))
+        if self.group == "Switch only" and not any(
+            row[3].get("platform") == "flopaNX" for row in self.entries
+        ):
+            self.group = "All apps"
 
     def rows(self):
         if self.tab == 0:
+            switch = [r for r in self.entries if r[3].get("platform") == "flopaNX"]
+            shared = [r for r in self.entries if r[3].get("platform") != "flopaNX"]
             if self.view == "folders":
-                groups = ["All apps", *FOLDERS, "Local"]
-                rows = []
-                for name in groups:
-                    apps = [
-                        r
-                        for r in self.entries
-                        if name == "All apps" or folder(r[3]) == name
-                    ]
-                    if apps or name == "All apps":
-                        rows.append((name, str(len(apps)), "box", name))
+                rows = [("All apps", str(len(shared)), "box", "All apps")]
+                if switch:
+                    rows.append(
+                        ("Switch only", str(len(switch)), "switch", "Switch only")
+                    )
+                for name in (*FOLDERS, "Local"):
+                    count = sum(folder(r[3]) == name for r in shared)
+                    if count:
+                        rows.append((name, str(count), "box", name))
                 return rows
-            return [(self.group, "Filter", "box", "filter")] + [
+            if self.group == "Switch only" and switch:
+                return [("Switch only", "Filter", "switch", "filter"), *switch]
+            rows = [(self.group, "Filter", "box", "filter")]
+            if switch and self.group == "All apps":
+                rows.append(("Switch only", str(len(switch)), "switch", "nx"))
+            return rows + [
                 r
-                for r in self.entries
+                for r in shared
                 if self.group == "All apps" or folder(r[3]) == self.group
             ]
         if self.tab == 2:
@@ -328,6 +347,8 @@ class Shop:
         state = self.label
         if self.view == "folders":
             caption = "Categories"
+        elif self.tab == 0 and self.group == "Switch only":
+            caption = "flopaNX"
         elif self.tab == 2 and self.view == "list":
             caption = "Updates / " + self.feed["name"]
         if self.pending:
@@ -409,6 +430,8 @@ class Shop:
             if a["size"]
             else "Installed v" + VERSION
         )
+        if a.get("platform") == "flopaNX":
+            info = "Switch only  /  " + self.dest
         notes = a.get("notes", "No release notes supplied.")
         changes = "v" + a["version"] + "   What's new"
         if self.badge == "Update":
@@ -501,6 +524,10 @@ class Shop:
             self.view = "list"
             self.index = 1
             self.draw()
+        elif value == "nx":
+            self.group = "Switch only"
+            self.index = 1
+            self.draw()
         elif value == "filter":
             self.view = "folders"
             self.index = next(
@@ -587,6 +614,11 @@ class Shop:
         if key == "back" or self.view == "message" and key == "ok":
             if self.view == "folders":
                 self.index = 0
+            if self.view == "list" and self.tab == 0 and self.group == "Switch only":
+                self.group = "All apps"
+                self.index = 1
+                self.draw()
+                return
             if self.view == "list" or self.reopen:
                 self.quit()
                 return

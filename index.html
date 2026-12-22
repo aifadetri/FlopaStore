@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlopaStore — Community apps for FlipCTL</title>
+<meta name="description" content="Discover games and tools for FlipCTL. Install FlopaStore, browse the community catalog or publish a Python app.">
+<link rel="icon" href="bag.svg"><link rel="stylesheet" href="style.css">
+<script defer src="scene.js"></script><script defer src="shop.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a href="./" class="brand"><img src="bag.svg" alt="" width="34">FlopaStore</a>
+<div class="links"><a href="#apps">Apps</a><a href="#developers">Developers</a>
+<a class="git" href="https://github.com/aifadetri/FlopaStore"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.28-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.42.35.78 1.05.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub</a></div>
+</nav></header>
+<main class="wrap">
+<section class="hero">
+<canvas id="street" width="360" height="152" aria-hidden="true"></canvas>
+<div class="intro">
+<div class="eyebrow"><i></i> Community app store</div>
+<h1>Flopa<span>Store</span></h1>
+<p>Games and tools for FlipCTL on Flipper One. Discover, install and update apps right on your device.</p>
+<div class="actions"><a id="get" class="btn primary" download>Get FlopaStore <span class="arr">↓</span></a><button class="guide" id="guide">Install guide <span>↗</span></button></div>
+<small id="build">Python · .fap.py</small>
+</div></section>
+<section id="apps">
+<div class="bar"><h2>App catalog <sup id="total"></sup></h2>
+<label class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" aria-label="Search apps" placeholder="Search apps…" autocomplete="off"></label>
+</div>
+<div id="filters" aria-label="Categories"></div>
+<div id="grid" aria-live="polite"></div></section>
+<section id="inside">
+<h2>Inside FlipCTL</h2>
+<div class="gallery">
+<figure><img src="screens/pfolders.png" alt="Browse native categories"><figcaption>Choose a category</figcaption></figure>
+<figure><img src="screens/pupdate.png" alt="Read the Blackout release notes"><figcaption>Read the changes</figcaption></figure>
+<figure><img src="screens/ppanel.png" alt="Games folder in the FlipCTL launcher"><figcaption>Launch from Apps → Games</figcaption></figure>
+</div>
+<p class="data">FlipCTL build 24 on a virtual flopaNX 0.12 system. The update demo uses a test catalog.</p>
+</section>
+<section id="developers">
+<div class="eyebrow">For developers</div>
+<h2>Put your app on the shelf.</h2>
+<p>Share a single-file Python app with the FlipCTL community. You keep the source open and users choose when to update.</p>
+<ol>
+<li><strong>Fork &amp; create</strong><p>Fork <a href="https://github.com/aifadetri/FlopaStore/fork">the repository</a>. Copy <a href="https://github.com/aifadetri/FlopaStore/tree/main/apps/focus">Focus</a> into <code>apps/your-id/</code>. Replace the script with one uniquely named <code>.fap.py</code> file, up to 1 MiB.</p></li>
+<li><strong>Describe the release</strong><p>Match the FlipCTL name in <code>app.json</code>. Choose a folder, add the author, version, short description and release notes. Keep the ID and filename for updates. Increase the version each time.</p></li>
+<li><strong>Build &amp; test</strong><p>Use Python 3.11+. Run the commands below. Try the app in FlipCTL, capture the screen and check where it writes files.</p></li>
+<li><strong>Send a pull request</strong><p>Commit the app folder only. Include a demo, tested build, permissions, network use and license. Maintainers review the code and regenerate the catalog. After merge, refresh the store.</p></li>
+</ol>
+<pre>python3 build.py
+python3 -m unittest discover -s tests -v</pre>
+<details><summary>Example listing and supported folders</summary>
+<p id="folders"></p><pre id="sample"></pre></details>
+<div class="actions"><a class="btn primary" href="https://github.com/aifadetri/FlopaStore/compare">Open a pull request ↗</a><a download href="CONTRIBUTING.md">Download guide ↓</a></div>
+</section>
+</main>
+<footer class="wrap"><b>FlopaStore by <a href="https://github.com/aifadetri">@aifadetri</a></b><span>Independent community project. Unaffiliated with Flipper Devices.</span></footer>
+<dialog id="modal"><form method="dialog"><button aria-label="Close" class="close">×</button></form><div id="content"></div></dialog>
+</body></html>

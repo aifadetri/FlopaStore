@@ -1,0 +1,34 @@
+{
+  "format": "flopastore-v1",
+  "name": "Play Shelf",
+  "apps": [
+    {
+      "name": "Dice Deck",
+      "version": "1.0.1",
+      "category": "Games",
+      "description": "Roll up to six dice, from D4 to D100, for your tabletop games.",
+      "author": "aifadetri",
+      "icon": "dice",
+      "order": 4,
+      "notes": "Choose D4 through D100 and roll up to six dice together.",
+      "id": "dice",
+      "file": "packages/412e5ff6456f836a432bf7c46ae8e1dd913ecccdb4c27709989fff663d00ede7/DiceDeck.fap.py",
+      "size": 1214,
+      "sha256": "412e5ff6456f836a432bf7c46ae8e1dd913ecccdb4c27709989fff663d00ede7"
+    },
+    {
+      "name": "Blackout",
+      "version": "1.0.1",
+      "category": "Games",
+      "description": "Switch off all 16 lamps. Each press flips a cross of lights.",
+      "author": "aifadetri",
+      "icon": "lights",
+      "order": 5,
+      "notes": "Play a 4 x 4 puzzle with a move counter and a fresh board on restart.",
+      "id": "lights",
+      "file": "packages/9dbdde16c385333b61526a5f73a86add5fa76f13851512c6ce9d035ee3818fba/Blackout.fap.py",
+      "size": 1675,
+      "sha256": "9dbdde16c385333b61526a5f73a86add5fa76f13851512c6ce9d035ee3818fba"
+    }
+  ]
+}

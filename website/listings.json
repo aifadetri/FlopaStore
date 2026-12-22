@@ -1,0 +1,37 @@
+{
+ "dice":{
+  "headline":"A pocketful of dice",
+  "about":"Choose a die, set how many to roll and press OK. Dice Deck shows every result alongside the sum. Switch between D4, D6, D8, D10, D12, D20 and D100 for tabletop games or quick decisions.",
+  "controls":[["← →","Choose a die"],["↑ ↓","Set the count from 1 to 6"],["OK","Roll the dice"]],
+  "tip":"Try two D6 dice. Each roll shows the two numbers and their total.",
+  "access":"Uses the guest’s random number generator. No network or saved data."
+ },
+ "lights":{
+  "headline":"Turn out the lights",
+  "about":"A compact puzzle on a four-by-four board. Each move toggles the selected lamp and its direct neighbors. Clear every lit square in as few moves as you can. Every board starts from a solvable arrangement.",
+  "controls":[["← ↑ ↓ →","Move the selection"],["OK","Toggle the cross"],["Run","Start a new board"]],
+  "tip":"A plus is a lit lamp. Corners affect three lamps, while a move in the middle affects five.",
+  "access":"Runs offline. The board and move counter last for the current session."
+ },
+ "pulse":{
+  "headline":"A live look at your system",
+  "about":"Keep an eye on CPU load, memory, storage and system uptime in one small panel. Pulse samples Linux once a second. Each bar puts the current reading in context, with free disk space listed below.",
+  "controls":[["Live","Readings refresh every second"],["Restart","Start a clean guest session"]],
+  "tip":"The first sample sets the CPU baseline. Watch the next few readings as startup activity settles.",
+  "access":"Reads /proc/stat, /proc/meminfo, /proc/uptime and disk usage. The preview measures the virtual Linux system, never your computer."
+ },
+ "focus":{
+  "headline":"Set aside a little time",
+  "about":"Choose a session between one and 120 minutes. Start with the default 25 minutes or set a shorter interval. A live progress bar tracks the countdown, and you can pause and pick up where you left off.",
+  "controls":[["← →","Set the duration and reset"],["OK","Start, pause or resume"],["↑","Reset the current session"]],
+  "tip":"Press OK and wait a second to see the timer tick. Press it again to pause.",
+  "access":"Uses a local monotonic clock. No account or network is required."
+ },
+ "flopadrop":{
+  "headline":"Send files over Wi-Fi",
+  "about":"Pair a phone or computer with FlipCTL through a browser. Send a file, paste a script or install a single-file Python app. On a device you can check each destination and approve every transfer on the panel.",
+  "controls":[["OK","Generate a new pairing code"],["Stop","Close the private preview"]],
+  "tip":"Try regenerating the pairing code. This preview is isolated. The QR address cannot accept connections from your phone.",
+  "access":"On hardware the app serves a local page on port 8844 and writes approved files to the Inbox, Documents or Apps. The browser preview has no LAN access."
+ }
+}

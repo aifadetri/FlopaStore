@@ -1,0 +1,28 @@
+#!/bin/sh
+[ "$$" = 1 ] || exit 1
+/bin/busybox --install -s /bin
+export PATH=/bin:/sbin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+. /load
+insmod /mods/libcrc32c.ko
+insmod /mods/erofs.ko
+sleep .25
+set -e
+mkdir -p /tmp /base /rootfs
+mount -t erofs -o ro /dev/vda /base
+cp -a /base/. /rootfs/
+for pack in app-runtime-v1 python3-led-runtime; do tar -xzf /$pack.tar.gz -C /rootfs; done
+tar -xzf /flipctl-24.tar.gz -C /rootfs/usr
+cp /liblzo2.so.2 /inspect /mksquashfs /rootfs/tmp/
+cp /mkfs /rootfs/tmp/mkfs
+cp /python.AppImage /rootfs/tmp/python
+for mountpoint in proc sys dev; do mount --bind /$mountpoint /rootfs/$mountpoint; done
+chroot /rootfs /usr/bin/env PATH=/usr/bin:/usr/sbin:/bin:/sbin /bin/bash /tmp/inspect
+for m in proc sys dev; do umount /rootfs/$m; done
+/rootfs/lib/ld-linux-aarch64.so.1 --library-path /rootfs/usr/lib/aarch64-linux-gnu /mkfs -z zstd,level=6 -C65536 -Efragments -L kwroot --quiet /lite.img /rootfs
+ls -l /lite.img
+dd if=/lite.img of=/dev/vdb bs=1M
+sync
+poweroff -f

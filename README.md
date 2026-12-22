@@ -15,6 +15,12 @@
 |:---:|:---:|
 | ![Games on FlipCTL](website/screens/pgames.png) | ![Release notes](website/screens/pupdate.png) |
 
+## Try an app in your browser
+
+Open [Blackout](https://aifadetri.github.io/FlopaStore/apps/lights/) or [Dice Deck](https://aifadetri.github.io/FlopaStore/apps/dice/) and press **Try app**. Each listing has a direct link, controls, release notes and installation instructions. The embedded [FlopaLab](https://github.com/aifadetri/FlopaLab) preview launches the catalog's Python file in FlipCTL 24 on ARM64 Linux. The five buttons below the display follow the labels in the app.
+
+Use desktop Chrome or Edge with WebAssembly JSPI. The first launch loads about 55 MiB. The session has no external network or persistent storage. [How it works and how to run it locally](preview/).
+
 ## Install the client
 
 Download **[FlopaStore.fap.py](https://github.com/aifadetri/FlopaStore/releases/latest/download/FlopaStore.fap.py)**. You need FlipCTL and its [Python Runtime](https://github.com/flipperdevices/flipctl-apps/tree/dev/apps/python-runtime) with Python 3.11+ and the Slint bindings.
@@ -105,7 +111,7 @@ python3 build.py
 python3 -m unittest discover -s tests -v
 ```
 
-The build creates `dist/FlopaStore.fap.py`, the catalog, the update manifest and the static website. Run `python3 -m http.server 8734 --bind 127.0.0.1 --directory dist/site` and open [the preview](http://127.0.0.1:8734/).
+The build creates `dist/FlopaStore.fap.py`, the catalog, the update manifest and the static website. For interactive previews, [restore the runtime from the Pages branch](preview/#run-locally). Run `python3 preview/serve.py` and open [the preview](http://127.0.0.1:8734/).
 
 ### Submit an app
 

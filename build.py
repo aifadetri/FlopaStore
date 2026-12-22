@@ -14,6 +14,7 @@ from client.core import (
     store_release,
 )
 from client.icons import png
+from preview.pages import pages
 
 root = Path(__file__).parent.resolve()
 
@@ -135,6 +136,7 @@ def build():
         dest = site / item["file"]
         dest.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(root / item["file"], dest)
+    pages(site, catalog(raw)["apps"])
     print("FlopaStore", out.stat().st_size, "bytes,", len(catalog(raw)["apps"]), "apps")
 
 

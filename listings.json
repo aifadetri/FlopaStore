@@ -33,5 +33,21 @@
   "controls":[["OK","Generate a new pairing code"],["Stop","Close the private preview"]],
   "tip":"Try regenerating the pairing code. This preview is isolated. The QR address cannot accept connections from your phone.",
   "access":"On hardware the app serves a local page on port 8844 and writes approved files to the Inbox, Documents or Apps. The browser preview has no LAN access."
- }
+ },
+ "bt-check":{
+  "headline": "Check the radio before you pair",
+  "about": "See which Bluetooth controllers flopaNX can read, whether Linux reports a software or hardware block, and how many links the kernel exposes. The panel refreshes every second.",
+  "controls": [
+    [
+      "HOME",
+      "Open Bluetooth settings"
+    ],
+    [
+      "Back",
+      "Close BT Check"
+    ]
+  ],
+  "tip": "Clear means Linux reports no block. It does not confirm that Bluetooth is powered on. Unknown means the kernel did not provide that reading.",
+  "access": "Reads local Bluetooth and rfkill status from Linux. No discovery, pairing, remote device addresses or network requests."
+}
 }

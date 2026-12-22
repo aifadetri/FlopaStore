@@ -111,3 +111,18 @@ details code{color:#7a3a1a}
  #progress{width:94%;font-size:12px}
 }
 @media(max-width:385px){.padbar .session{width:100%;justify-content:center}.session button{flex:1}}
+.switchshot{background:radial-gradient(ellipse at 50% 80%,#45315d,#29223c 80%)}
+.switchshot .devicebar i{background:#84e4ed}
+.switchshot #state{color:#98eff3;letter-spacing:1px}
+.hardware{display:grid;grid-template-columns:14% 72% 14%;margin:7% 0 6%;filter:drop-shadow(0 6px 0 #120e1c);align-items:stretch}
+.hardware .display{margin:0;border:8px solid #191527;box-shadow:none;background:#191527;border-radius:4px;aspect-ratio:auto}
+.hardware .display:before{display:block;content:"";aspect-ratio:16/9}
+.hardware .rail{background:#85dfef;position:relative;border-radius:70% 0 0 70% / 24% 0 0 24%;border:3px solid #191527;box-shadow:inset 0 4px #ffffff42,inset 0 -7px #23183526}
+.hardware .right-rail{background:#ff8266;transform:rotate(180deg);box-shadow:inset 0 -4px #ffffff42,inset 0 7px #23183526}
+.rail i,.rail b{position:absolute;background:#231e32;aspect-ratio:1}
+.rail i{width:53%;top:20%;left:23.5%;border-radius:50%;box-shadow:inset 0 0 0 4px #3a344f,0 2px #151324}
+.rail b{width:47%;left:26.5%;bottom:22%;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.right-rail b{clip-path:none;background:radial-gradient(circle,#241f33 44%,transparent 46%) 0 0/50% 50%;transform:rotate(45deg)}
+.nx-note{font:13px var(--mono);text-align:center;color:#e1d7f0}
+
+.nx-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:#ff912d;color:#181328;font:clamp(14px,2vw,22px) var(--mono);text-align:center;overflow-wrap:anywhere}

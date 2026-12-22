@@ -28,6 +28,13 @@
 <label class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" aria-label="Search apps" placeholder="Search apps…" autocomplete="off"></label>
 </div>
 <div id="filters" aria-label="Categories"></div>
+<div class="nx-intro" hidden>
+<svg aria-hidden="true" viewBox="0 0 42 22" shape-rendering="crispEdges">
+<path fill="#19132b" d="M4 0h34v2h2v2h2v14h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z"/>
+<path fill="#8de3ed" d="M4 2h4v18H4v-2H2V4h2z"/><path fill="#ff8965" d="M34 2h4v2h2v14h-2v2h-4z"/>
+<path fill="#ff9c40" d="M10 4h22v14H10z"/><path fill="#19132b" d="M4 6h2v3H4zm32 7h2v3h-2zM13 8h3v3h2v2h2V8h3v8h-4v-2h-2v-2h-1v4h-3zm11-2h2v2h2V6h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V8h-2z"/>
+</svg><div><h3>Built for flopaNX</h3><p>These apps use Nintendo Switch hardware. Install them from Browse → Switch only on flopaNX.</p></div>
+<a href="https://github.com/aifadetri/flopaNX">Get flopaNX ↗</a></div>
 <div id="grid" aria-live="polite"></div></section>
 <section id="inside">
 <h2>Inside FlipCTL</h2>
@@ -44,7 +51,7 @@
 <p>Share a single-file Python app with the FlipCTL community. You keep the source open and users choose when to update.</p>
 <ol>
 <li><strong>Fork &amp; create</strong><p>Fork <a href="https://github.com/aifadetri/FlopaStore/fork">the repository</a>. Copy <a href="https://github.com/aifadetri/FlopaStore/tree/main/apps/focus">Focus</a> into <code>apps/your-id/</code>. Replace the script with one uniquely named <code>.fap.py</code> file, up to 1 MiB.</p></li>
-<li><strong>Describe the release</strong><p>Match the FlipCTL name in <code>app.json</code>. Choose a folder, add the author, version, short description and release notes. Keep the ID and filename for updates. Increase the version each time.</p></li>
+<li><strong>Describe the release</strong><p>Match the FlipCTL name in <code>app.json</code>. Choose a folder, add the author, version, short description and release notes. For Switch exclusives, add <code>"platform": "flopaNX"</code>. Keep the ID and filename for updates. Increase the version each time.</p></li>
 <li><strong>Build &amp; test</strong><p>Use Python 3.11+. Run the commands below. Try the app in FlipCTL, capture the screen and check where it writes files.</p></li>
 <li><strong>Send a pull request</strong><p>Commit the app folder only. Include a demo, tested build, permissions, network use and license. Maintainers review the code and regenerate the catalog. After merge, refresh the store.</p></li>
 </ol>

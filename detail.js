@@ -1,5 +1,6 @@
 const {id,source,hash}=document.body.dataset
 const app={id,name:$('h1').textContent,file:source,sha256:hash}
+function setupPlayer(){
 const device=$('.device'),canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false})
 const keys=[...document.querySelectorAll('[data-key]')]
 const held=new Set()
@@ -111,6 +112,9 @@ play.onclick=start
 stopButton.onclick=()=>stop()
 restart.onclick=start
 stop()
+}
+const switchOnly=document.body.dataset.platform==='flopaNX'
+if(!switchOnly)setupPlayer()
 $('#share').onclick=async()=>{
  const url=new URL(location.href);url.search='';url.hash=''
  try{
@@ -126,7 +130,7 @@ if(document.referrer){
   $('#return').href=prev.href
  }
 }
-getJSON('catalog.json').then(({apps})=>{
+getJSON(switchOnly?'flopanx.json':'catalog.json').then(({apps})=>{
  const row=apps.find(a=>a.id===id)
  $('#cover').append(artwork(row))
  const others=apps.filter(a=>a.id!==id)

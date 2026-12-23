@@ -36,6 +36,8 @@ Open **Apps → Local → FlopaStore**. Connect to the internet for new download
 
 On flopaNX with FlipCTL 24, open **FlopaStore → Browse → Switch only**. Starting with client 0.3.0, this section has its own catalog. Shared apps remain in the regular list. The [BT Check](apps/bt-check/) starter is bundled with the client and can be installed offline in **Apps → Test Tools**. It reads local controller visibility, software and hardware radio blocks, and the number of visible Bluetooth links. It does not pair with or scan for other devices.
 
+[WiFi Lab NX](https://aifadetri.github.io/FlopaStore/apps/wifi-lab-nx/) installs under **Apps → Network**. Select a radio in **Link**, open **Hardware** and press **A** to save a local diagnostics report. See the [app guide](apps/wifi-lab-nx/) for optional tools and what the driver reports.
+
 [Submit a Switch app](CONTRIBUTING.md#switch-only-apps) · [Browse Switch apps](https://aifadetri.github.io/FlopaStore/?platform=flopaNX#apps)
 
 ## On the shelf

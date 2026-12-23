@@ -34,6 +34,13 @@
   "tip":"Try regenerating the pairing code. This preview is isolated. The QR address cannot accept connections from your phone.",
   "access":"On hardware the app serves a local page on port 8844 and writes approved files to the Inbox, Documents or Apps. The browser preview has no LAN access."
  },
+ "wifi-lab-nx":{
+  "headline":"Check the Wi-Fi adapter in your Switch",
+  "about":"Select a radio in Link and open Hardware Diagnostics to see its bus ID, driver, firmware and error counters. With iw installed you can check which modes and bands Linux reports. Use Traffic to compare transfer rates or Files to summarize a saved trace.",
+  "controls":[["← →","Switch between Link, Traffic, Files, Hardware and Tools"],["↑ ↓","Change adapter, file or diagnostics page"],["A","Save a hardware report, pause charts, read a file or review setup"],["B","Return from results, cancel confirmation or close the app"]],
+  "tip":"In Hardware, press A to save the full report in Documents. For reported modes and channel counts, open Tools and press A twice to add iw and TShark. Allow 300 MiB free. A listed mode has not been tested on the radio.",
+  "access":"Reads Linux adapter information and counters. Reports omit MAC addresses and network names. Files stay on the Switch. Setup downloads signed Debian packages over HTTPS and extracts tools under ~/.local/share/wifi-lab-nx. Requires the ARM64 Debian 13 runtime in flopaNX 0.13 or 0.14. No root access, live packet capture or firmware changes."
+ },
  "bt-check":{
   "headline": "Check the radio before you pair",
   "about": "See which Bluetooth controllers flopaNX can read, whether Linux reports a software or hardware block, and how many links the kernel exposes. The panel refreshes every second.",

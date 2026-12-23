@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s)
 const repo='https://github.com/aifadetri/FlopaStore'
 const styles={
+ link:['#ffce53','M4 1h8v1h2v1h2v3h-2V5h-2V4H4v1H2v1H0V3h2V2h2ZM5 6h6v1h2v2h-2V8H5v1H3V7h2ZM6 10h4v2H6ZM7 13h2v2H7Z'],
  bluetooth:['#88dfea','M7 0h2v2h2v2h2v2h-2v2H9v1h2v2h2v2h-2v2H9v1H7v-5H5v2H3v-2h2V9h2V7H5V5H3V3h2v2h2zM9 4v2h2V4zm0 7v2h2v-2z'],
  flopadrop:['#ffac72','M7 1h2v5h3L8 10 4 6h3zM1 4h3v2H3v7h10V6h-1V4h3v11H1z'],
  pulse:['#95dfc3','M0 2h16v10H9v1h3v2H4v-2h3v-1H0ZM2 4v6h12V4Z M2 7h3V6h1V5h2v2h1v1h1V7h4v1h-3v1H8V8H7V7H6v1H2Z'],

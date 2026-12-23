@@ -1,0 +1,11 @@
+{
+  "name": "WiFi Lab NX",
+  "version": "1.1.0",
+  "platform": "flopaNX",
+  "category": "Network",
+  "description": "Inspect your adapter, firmware, driver and supported Wi-Fi modes. Track signal and traffic, or review local PCAP summaries.",
+  "author": "aifadetri",
+  "icon": "link",
+  "order": 11,
+  "notes": "Hardware Diagnostics for the selected radio. Open Hardware, use Up and Down for pages and press A to save a report in Documents. Install iw from Tools for reported modes and channel counts."
+}

@@ -81,6 +81,16 @@ def build():
         for a in all_apps
         if a["id"] == "bt-check" and a.get("platform") == "flopaNX"
     }
+    # New online exclusives should not repack the released offline client.
+    bundled = [
+        a
+        for a in all_apps
+        if a.get("platform", "all") == "all" or a["sha256"] in starter
+    ]
+    seed = (
+        json.dumps(dict(format=NX_FORMAT, name="FlopaStore", apps=bundled), indent=2)
+        + "\n"
+    ).encode()
     icon = base64.b64encode(png("shop", menu=True)).decode()
 
     def source(name):
@@ -97,7 +107,7 @@ def build():
             source("core.py"),
             source("icons.py"),
             "SEED=" + repr(raw),
-            "NX_SEED=" + repr(nx_raw),
+            "NX_SEED=" + repr(seed),
             "BUNDLED.update(" + repr(starter) + ")",
             "PANEL=" + repr(source("store.slint")),
             source("ui.py"),

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>WiFi Lab NX — FlopaStore</title>
+<meta name="description" content="Inspect your adapter, firmware, driver and supported Wi-Fi modes. Track signal and traffic, or review local PCAP summaries.">
+<link rel="icon" href="bag.svg"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="detail.css">
+<script defer src="shared.js"></script><script defer src="detail.js"></script>
+</head>
+<body data-platform="flopaNX" data-id="wifi-lab-nx" data-source="packages/036255ee0469fbf52c4cf52394967975abd483c67d7e46aea432e5dde86ede8b/WiFiLabNX.fap.py" data-hash="036255ee0469fbf52c4cf52394967975abd483c67d7e46aea432e5dde86ede8b">
+<header><nav class="wrap">
+<a href="./" class="brand"><img src="bag.svg" alt="" width="34">FlopaStore</a>
+<div class="links"><a href="#apps">Apps</a><a href="#developers">Developers</a>
+<a class="git" href="https://github.com/aifadetri/FlopaStore"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.28-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.42.35.78 1.05.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub</a></div>
+</nav></header>
+<main class="wrap detail">
+<div class="crumb"><a href="./?platform=flopaNX#apps" id="return">← App catalog</a> <span>/</span> <a href="./?platform=flopaNX#apps">Switch only</a> <span>/</span> WiFi Lab NX</div>
+<section class="feature">
+<div class="summary">
+<div class="top"><div id="cover"></div>
+<div><div class="label">Switch only · Network</div><h1>WiFi Lab NX</h1></div></div>
+<p class="description">Inspect your adapter, firmware, driver and supported Wi-Fi modes. Track signal and traffic, or review local PCAP summaries.</p>
+<div class="author">By <b>@aifadetri</b> <span>·</span> v1.1.0 <span>·</span> 38 KB</div>
+<div class="actions">
+<a href="packages/036255ee0469fbf52c4cf52394967975abd483c67d7e46aea432e5dde86ede8b/WiFiLabNX.fap.py" class="btn primary" download="WiFiLabNX.fap.py">Get for Switch <span class="arr">↓</span></a>
+<button id="share" type="button" class="btn">Copy link</button>
+</div>
+<div class="setup"><h2>Install on flopaNX</h2>
+<p>Find WiFi Lab NX in <a href="./?platform=flopaNX#apps">FlopaStore</a> to receive updates. Or copy <b>WiFiLabNX.fap.py</b> to the folder below.</p>
+<code>~/Apps/Network/</code>
+</div>
+</div>
+<div class="device switchshot" role="region" aria-label="Switch app screenshot">
+<div class="devicebar"><b><i></i> flopaNX</b><span id="state">SWITCH ONLY</span></div>
+<div class="hardware"><div class="rail left-rail" aria-hidden="true"><i></i><b></b></div>
+<div class="display"><img src="screens/wifi-lab-nx.png" alt="WiFi Lab NX in FlipCTL"></div>
+<div class="rail right-rail" aria-hidden="true"><b></b><i></i></div></div>
+<p class="nx-note">FlipCTL 24 · flopaNX screenshot</p>
+</div>
+
+</section>
+<section class="information">
+<div>
+<article><h2>Check the Wi-Fi adapter in your Switch</h2><p>Select a radio in Link and open Hardware Diagnostics to see its bus ID, driver, firmware and error counters. With iw installed you can check which modes and bands Linux reports. Use Traffic to compare transfer rates or Files to summarize a saved trace.</p><p class="tip">In Hardware, press A to save the full report in Documents. For reported modes and channel counts, open Tools and press A twice to add iw and TShark. Allow 300 MiB free. A listed mode has not been tested on the radio.</p></article>
+<article><h2>What’s new <span>v1.1.0</span></h2><p>Hardware Diagnostics for the selected radio. Open Hardware, use Up and Down for pages and press A to save a report in Documents. Install iw from Tools for reported modes and channel counts.</p></article>
+<article><h2>Device access</h2><p>Reads Linux adapter information and counters. Reports omit MAC addresses and network names. Files stay on the Switch. Setup downloads signed Debian packages over HTTPS and extracts tools under ~/.local/share/wifi-lab-nx. Requires the ARM64 Debian 13 runtime in flopaNX 0.13 or 0.14. No root access, live packet capture or firmware changes.</p><a class="source" href="https://github.com/aifadetri/FlopaStore/tree/main/apps/wifi-lab-nx">View source on GitHub ↗</a></article>
+</div>
+<div><aside>
+<h2>Controls</h2><dl><div><dt>← →</dt><dd>Switch between Link, Traffic, Files, Hardware and Tools</dd></div><div><dt>↑ ↓</dt><dd>Change adapter, file or diagnostics page</dd></div><div><dt>A</dt><dd>Save a hardware report, pause charts, read a file or review setup</dd></div><div><dt>B</dt><dd>Return from results, cancel confirmation or close the app</dd></div></dl>
+<h2>Switch only</h2><p>Requires flopaNX with FlipCTL 24 and the Python Runtime. Open FlopaStore → Browse → Switch only. This app uses Switch hardware that the browser preview cannot access.</p><p><a href="https://github.com/aifadetri/flopaNX">Get flopaNX ↗</a></p>
+<details><summary>Package SHA-256</summary><code>036255ee0469fbf52c4cf52394967975abd483c67d7e46aea432e5dde86ede8b</code></details>
+</aside></div>
+</section>
+<section id="also"><h2>More to explore</h2><div id="grid"></div></section>
+</main>
+<footer class="wrap"><b>FlopaStore by <a href="https://github.com/aifadetri">@aifadetri</a></b><span>Independent community project. Unaffiliated with Flipper Devices.</span></footer>
+</body></html>

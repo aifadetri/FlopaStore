@@ -1,0 +1,11 @@
+{
+  "name": "flopaSSH",
+  "version": "1.0.0",
+  "platform": "flopaNX",
+  "category": "Network",
+  "description": "Open a temporary SSH and SFTP session on your Switch over Wi-Fi. Approve an Ed25519 public key on the console.",
+  "author": "aifadetri",
+  "icon": "link",
+  "order": 12,
+  "notes": "Requires flopaNX 0.16. Send your laptop's Ed25519 .pub file to the flopaDrop Inbox. Check its fingerprint before approving. SSH stays on after closing the app until you stop it or the timer expires."
+}

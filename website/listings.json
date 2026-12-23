@@ -34,6 +34,13 @@
   "tip":"Try regenerating the pairing code. This preview is isolated. The QR address cannot accept connections from your phone.",
   "access":"On hardware the app serves a local page on port 8844 and writes approved files to the Inbox, Documents or Apps. The browser preview has no LAN access."
  },
+ "flopassh":{
+  "headline":"Your Switch terminal, on your laptop",
+  "about":"Install flopaNX 0.16 and send your Ed25519 public key (.pub) to the flopaDrop Inbox. Open flopaSSH in Apps → Network. Match the laptop fingerprint and approve on your Switch. Connect using the displayed SSH command or transfer files over SFTP.",
+  "controls":[["← →","Server, Key, Setup and Clients"],["↑ ↓","Pick a key, timer or connection"],["A","Start or stop on Server, reload on Key, cycle ports in Setup"],["X","Approve a matching key on the Switch"],["B","Leave an active server running in the background"]],
+  "tip":"Compare the key with ssh-keygen -lf ~/.ssh/id_ed25519.pub. Once online, press Right then A for the QR code and host fingerprint. Compare it before accepting the host. Stop manually with A twice on Server.",
+  "access":"Same Wi-Fi subnet only. The key holder gets shell and file access as flopa for 15, 30 or 60 minutes. SSH password login, root login and forwarding are disabled. Keep your private key on your laptop."
+ },
  "wifi-lab-nx":{
   "headline":"Check the Wi-Fi adapter in your Switch",
   "about":"Select a radio in Link and open Hardware Diagnostics to see its bus ID, driver, firmware and error counters. With iw installed you can check which modes and bands Linux reports. Use Traffic to compare transfer rates or Files to summarize a saved trace.",
